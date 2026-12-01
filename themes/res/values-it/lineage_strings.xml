@@ -19,6 +19,9 @@
     <string name="bundle1_color_name">Carbonio</string>
     <string name="bundle2_color_name">Carta</string>
     <string name="bundle3_color_name">Sole</string>
+    <string name="bue_color_name">Lavanda</string>
+    <string name="red_color_name">Bacca</string>
+    <string name="wht_color_name">Nebbia</string>
     <string name="indigo_color_name">Indaco</string>
     <string name="iris_color_name">Iris</string>
     <string name="jade_color_name">Giada</string>
@@ -27,4 +30,9 @@
     <string name="obsidian_color_name">Ossidiana</string>
     <string name="peony_color_name">Peonia</string>
     <string name="porcelain_color_name">Porcellana</string>
+    <string name="fruit1_color_name">Tavolozza bicolore gialla e rossa</string>
+    <string name="fruit2_color_name">Tavolozza bicolore verde e arancione</string>
+    <string name="fruit3_color_name">Tavolozza bicolore blu e verde</string>
+    <string name="fruit4_color_name">Tavolozza bicolore viola chiaro e blu</string>
+    <string name="fruit5_color_name">Tavolozza bicolore rosa e indaco</string>
 </resources>

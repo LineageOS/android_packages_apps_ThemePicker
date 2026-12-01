@@ -19,6 +19,9 @@
     <string name="bundle1_color_name">Karbon</string>
     <string name="bundle2_color_name">Papir</string>
     <string name="bundle3_color_name">Sol</string>
+    <string name="bue_color_name">Lavendel</string>
+    <string name="red_color_name">Bær</string>
+    <string name="wht_color_name">Skodde</string>
     <string name="indigo_color_name">Indigo</string>
     <string name="iris_color_name">Iris</string>
     <string name="jade_color_name">Jade</string>
@@ -27,4 +30,9 @@
     <string name="obsidian_color_name">Obsidian</string>
     <string name="peony_color_name">Peon</string>
     <string name="porcelain_color_name">Porselen</string>
+    <string name="fruit1_color_name">Gul og raud tofargepalett</string>
+    <string name="fruit2_color_name">Grøn og oransje tofargepalett</string>
+    <string name="fruit3_color_name">Blå og grøn tofargepalett</string>
+    <string name="fruit4_color_name">Lyselilla og blå tofargepalett</string>
+    <string name="fruit5_color_name">Rosa og indigo tofargepalett</string>
 </resources>
