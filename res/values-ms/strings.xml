@@ -20,6 +20,8 @@
     <string name="app_name" msgid="1647136562008520313">"Hiasan latar &amp; gaya"</string>
     <string name="theme_title" msgid="2144932106319405101">"Gaya"</string>
     <string name="clock_title" msgid="2126046720254613991">"Jam"</string>
+    <string name="customization_feature_new_label" msgid="6877387451947645716">"BAHARU"</string>
+    <string name="classic_clock_title" msgid="8269505353897926791">"Jam Klasik"</string>
     <string name="clock_description" msgid="3563839327378948">"Pilih jam tersuai"</string>
     <string name="clock_picker_entry_content_description" msgid="8377139273468595734">"Tukar jam tersuai"</string>
     <string name="select_clock_action_description" msgid="5025888763471843648">"Pilihan muka jam <xliff:g id="ID_1">%1$s</xliff:g>"</string>
@@ -54,6 +56,7 @@
     <string name="clock_style_update_toast" msgid="6933583129162805444">"Gaya ditukar kepada <xliff:g id="ID_1">%1$s</xliff:g>. Ketik sekali lagi untuk membuat asal."</string>
     <string name="clock_style_round" msgid="261319982647730366">"bulat"</string>
     <string name="clock_style_sharp" msgid="453991773733285628">"tajam"</string>
+    <string name="custom_clocks_title" msgid="7059132790140697075">"Jam tersuai"</string>
     <string name="grid_title" msgid="1688173478777254123">"Grid apl"</string>
     <string name="shape_and_grid_title" msgid="9092477491363761054">"Bentuk &amp; reka letak apl"</string>
     <string name="grid_layout" msgid="370175667652663686">"Reka letak"</string>
@@ -68,6 +71,7 @@
     <string name="app_names" msgid="708691253698583169">"Nama"</string>
     <string name="show_app_names" msgid="522703901790555973">"Tunjukkan nama apl"</string>
     <string name="app_icons_style" msgid="993356162262531521">"Gaya"</string>
+    <string name="custom_icons_title" msgid="4854015211478536196">"Ikon tersuai"</string>
     <string name="apply_theme_btn" msgid="6293081192321303991">"Gunakan"</string>
     <string name="edit_custom_theme_lbl" msgid="5211377705710775224">"Ketik untuk edit"</string>
     <string name="keep_my_wallpaper" msgid="8012385376769568517">"Kekalkan kertas dinding semasa"</string>
@@ -141,14 +145,51 @@
     <string name="wallpaper_color_title" msgid="5687965239180986458">"Warna kertas dinding"</string>
     <string name="preset_color_tab" msgid="3133391839341329314">"Warna asas"</string>
     <string name="preset_color_tab_2" msgid="1444107326712562538">"Warna lain"</string>
+    <string name="preset_color_tab_2_desktop" msgid="7154525120740454700">"Lain-lain"</string>
     <string name="preset_color_subheader" msgid="8230588536141279371">"Pilih sebarang warna untuk ikon, jam dan pelbagai lagi"</string>
     <string name="color_changed" msgid="7029571720331641235">"Warna ditukar"</string>
     <string name="adaptive_color_title" msgid="1336508599235896205">"Dinamik"</string>
     <string name="freeform_color_title" msgid="7237399756373189892">"Warna anda"</string>
+    <string name="freeform_color_title_desktop" msgid="7024330018915389359">"Tersuai"</string>
     <string name="wallpaper_color_title_2" msgid="5292059876778066808">"Warna hiasan latar"</string>
+    <string name="wallpaper_color_title_2_desktop" msgid="6943827919181495825">"Hiasan latar"</string>
     <string name="cmf_color_title" msgid="3224736567184119951">"Warna perkakasan"</string>
+    <string name="cmf_color_title_desktop" msgid="1089687868478363300">"Perkakasan"</string>
     <string name="color_picker_title" msgid="6666830057938082864">"Warna sistem"</string>
+    <string name="selected_state_description" msgid="3217357686885201307">"Dipilih"</string>
+    <string name="freeform_color_picker_button" msgid="6106162554762380742">"Masukkan pemilih warna bentuk bebas"</string>
+    <string name="variant_color_picker_button" msgid="8072431429770422477">"Masukkan pemilih varian"</string>
+    <string name="freeform_color_picker_hue_slider" msgid="1139420265446030583">"Rona: <xliff:g id="ID_1">%1$s</xliff:g>, <xliff:g id="ID_2">%2$s</xliff:g>"</string>
+  <string-array name="freeform_color_picker_hue_names">
+    <item msgid="5835042871503147497">"Rose"</item>
+    <item msgid="6895631739042914334">"Merah"</item>
+    <item msgid="8585651661434923173">"Orange"</item>
+    <item msgid="7291781570752099630">"Kuning"</item>
+    <item msgid="4269877837617490524">"Hijau pucuk pisang"</item>
+    <item msgid="4054762235264405649">"Hijau"</item>
+    <item msgid="5132930899182447486">"Hijau kebiruan"</item>
+    <item msgid="645249800469006777">"Sian"</item>
+    <item msgid="4194126576052273514">"Biru"</item>
+    <item msgid="8563395695179781885">"Biru nila"</item>
+    <item msgid="2686907042943006210">"Ungu"</item>
+    <item msgid="3570101987158965327">"Merah jambu"</item>
+  </string-array>
+    <string name="anim_playing" msgid="6661969309306613212">"bermain"</string>
+    <string name="anim_paused" msgid="487123960668916332">"dijeda"</string>
+    <string name="play_preview_anim" msgid="6743277541547799195">"mainkan pratonton"</string>
+    <string name="pause_preview_anim" msgid="1344832462059850579">"jeda pratonton"</string>
+    <string name="color_picker_preview_anim_toast" msgid="1738298801721258322">"Pratonton <xliff:g id="ID_1">%1$s</xliff:g>. Ketik sekali lagi untuk menogol."</string>
     <string name="system_colors_title" msgid="8011422955674152731">"Warna"</string>
+    <string name="color_picker_skeleton_shade_home" msgid="3531901939391891480">"HomeStudio"</string>
+    <string name="color_picker_skeleton_shade_wifi" msgid="2182223597985863402">"Wi-Fi"</string>
+    <string name="color_picker_skeleton_shade_notification" msgid="2075486426589419770">"Muktamadkan pembentangan"</string>
+    <string name="skeleton_widget_picker_title" msgid="5013511124876366417">"Widget"</string>
+    <string name="skeleton_widget_picker_featured_title" msgid="1664931780631777047">"Ditampilkan"</string>
+    <string name="skeleton_widget_picker_featured_subtitle" msgid="7012273906348224625">"4 widget"</string>
+    <string name="skeleton_widget_picker_contacts" msgid="1780582269645729016">"Kenalan"</string>
+    <string name="skeleton_widget_picker_calendar" msgid="8710041420207821715">"Kalendar"</string>
+    <string name="skeleton_widget_picker_calendar_title" msgid="6297352857318942091">"Januari"</string>
+    <string name="skeleton_widget_picker_drive" msgid="722962931985040416">"Drive"</string>
     <string name="screen_saver_title" msgid="4178511806237734356">"Penyelamat skrin"</string>
     <string name="keyguard_slot_name_bottom_start" msgid="8747677880200629719">"Pintasan kiri"</string>
     <string name="keyguard_slot_name_bottom_end" msgid="2525487375680217083">"Pintasan kanan"</string>
@@ -165,6 +206,8 @@
     <string name="color_contrast_high_title" msgid="5554685752479470200">"Tinggi"</string>
     <string name="keyguard_quick_affordance_two_selected_template" msgid="1757099194522296363">"<xliff:g id="FIRST">%1$s</xliff:g>, <xliff:g id="SECOND">%2$s</xliff:g>"</string>
     <string name="keyguard_quick_affordance_none_selected" msgid="8494127020144112003">"Tiada"</string>
+    <string name="keyguard_quick_affordance_delete_dialog_confirm_button" msgid="1134693818850874838">"Padam"</string>
+    <string name="content_description_quick_affordance_delete_confirm_button" msgid="247672700437729529">"Padam"</string>
     <string name="show_notifications_on_lock_screen" msgid="4157744243084646720">"Tunjukkan pemberitahuan pada skrin kunci"</string>
     <string name="lock_screen_notifications_section_title" msgid="906673283764252102">"Pemberitahuan pada skrin kunci"</string>
     <string name="lock_screen_notifications_section_description" msgid="3321937285144466046">"Urus paparan pemberitahuan dan maklumat yang ditunjukkan"</string>
@@ -175,10 +218,15 @@
     <string name="content_description_neutral_color_option" msgid="3385443834001275301">"Tema neutral utama"</string>
     <string name="content_description_vibrant_color_option" msgid="2230249305878632821">"Tema ceria utama"</string>
     <string name="content_description_expressive_color_option" msgid="6081295313456341282">"Tema ekspresif utama"</string>
+    <string name="content_description_freeform_color_option" msgid="4093271514429738511">"Warna tersuai anda"</string>
+    <string name="content_description_primary_wallpaper_color" msgid="6846679699315876872">"Warna hiasan latar utama"</string>
+    <string name="content_description_secondary_wallpaper_color" msgid="4781112721064652911">"Warna hiasan latar kedua"</string>
+    <string name="content_description_tertiary_wallpaper_color" msgid="1101154354164415633">"Warna hiasan latar ketiga"</string>
+    <string name="content_description_quaternary_wallpaper_color" msgid="3249706478251182296">"Warna hiasan latar keempat"</string>
     <string name="color_variant_option_label_neutral" msgid="4412085293640372330">"Neutral"</string>
     <string name="color_variant_option_label_soft" msgid="5073290767548293847">"Lembut"</string>
     <string name="color_variant_option_label_bright" msgid="3764688816491282376">"Cerah"</string>
-    <string name="color_variant_option_label_bold" msgid="7239402636388565778">"Huruf tebal"</string>
+    <string name="color_variant_option_label_bold" msgid="7239402636388565778">"Menyerlah"</string>
     <string name="color_variant_editor_apply" msgid="6735218825751029812">"Gunakan perubahan gaya tema"</string>
     <string name="color_variant_editor_revert" msgid="1786509144393262567">"Buat asal perubahan gaya tema"</string>
     <string name="color_freeform_editor_description" msgid="1019960558215074662">"Pilih warna"</string>
@@ -187,7 +235,9 @@
     <string name="scroll_forward_and_select" msgid="6156132388656395769">"Leret ke kiri untuk memilih muka jam yang lain"</string>
     <string name="scroll_backward_and_select" msgid="5472202348434803757">"Leret ke kanan untuk memilih muka jam yang lain"</string>
     <string name="custom_clocks_label" msgid="8168419717593569347">"Jam Tersuai"</string>
+    <string name="custom_clocks_new_badge" msgid="348511244904094222">"BAHARU"</string>
     <string name="clock_face_width" msgid="5818129719338363570">"Lebar muka jam"</string>
     <string name="enabled_slider_state_description_template" msgid="110185389957126478">"%1$d, julat daripada %2$d hingga %3$d"</string>
     <string name="disabled_slider_state_description_template" msgid="660230299054431711">"dilumpuhkan, %1$d, julat daripada %2$d hingga %3$d"</string>
+    <string name="preset_clock_selection_template" msgid="3291201448248534856">"jam prakonfigurasi %1$d, pilih untuk dibuka dengan editor jam"</string>
 </resources>

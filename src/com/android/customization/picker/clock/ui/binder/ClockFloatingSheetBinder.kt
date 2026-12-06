@@ -19,11 +19,14 @@ package com.android.customization.picker.clock.ui.binder
 import android.content.Context
 import android.view.View
 import android.view.ViewGroup
+import android.view.ViewTreeObserver
 import android.view.ViewTreeObserver.OnGlobalLayoutListener
+import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.DrawableCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
@@ -71,6 +74,11 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 
 object ClockFloatingSheetBinder {
+
+    interface ClockFloatingSheetBinding {
+        fun onDestroy()
+    }
+
     private const val SLIDER_ENABLED_ALPHA = 1f
     private const val SLIDER_DISABLED_ALPHA = .3f
 
@@ -78,13 +86,19 @@ object ClockFloatingSheetBinder {
         MutableStateFlow(ClockFloatingSheetHeightsViewModel())
     private val clockFloatingSheetHeights: Flow<ClockFloatingSheetHeightsViewModel> =
         _clockFloatingSheetHeights.asStateFlow().filterNotNull()
+    private var clockStyleContentObserver: ViewTreeObserver? = null
+    private var clockStyleContentOnGlobalLayoutListener: OnGlobalLayoutListener? = null
+    private var clockColorContentObserver: ViewTreeObserver? = null
+    private var clockColorContentOnGlobalLayoutListener: OnGlobalLayoutListener? = null
+    private var clockSizeContentObserver: ViewTreeObserver? = null
+    private var clockSizeContentOnGlobalLayoutListener: OnGlobalLayoutListener? = null
 
     fun bind(
         view: View,
         optionsViewModel: ThemePickerCustomizationOptionsViewModel,
         colorUpdateViewModel: ColorUpdateViewModel,
         lifecycleOwner: LifecycleOwner,
-    ) {
+    ): ClockFloatingSheetBinding {
         val viewModel = optionsViewModel.clockPickerViewModel
         val appContext = view.context.applicationContext
         val isFloatingSheetActive = { optionsViewModel.selectedOption.value == CLOCK }
@@ -93,6 +107,11 @@ object ClockFloatingSheetBinder {
         val tabContainer =
             tabs.findViewById<ViewGroup>(com.android.wallpaper.R.id.floating_toolbar_tab_container)
         val isDesktopUi: Boolean = BaseFlags.get(appContext).shouldShowDesktopUi(view.context)
+        val enableFocusRings: Boolean = BaseFlags.get(appContext).isFocusRingsEnabled()
+        val isClockEditorEnabled: Boolean =
+            BaseFlags.get(appContext).isAiClocksEnabled(view.context)
+        // Track whether the initial focus has been executed to avoid re-centering on resume
+        var isInitialStyleLoad = true
         ColorUpdateBinder.bind(
             setColor = { color ->
                 DrawableCompat.setTint(DrawableCompat.wrap(tabContainer.background), color)
@@ -110,6 +129,11 @@ object ClockFloatingSheetBinder {
 
         val floatingSheetContainer: ViewGroup =
             view.requireViewById(R.id.floating_sheet_content_container)
+        if (enableFocusRings) {
+            floatingSheetContainer.setBackgroundResource(
+                com.android.wallpaper.R.drawable.floating_sheet_content_background_focus_rings
+            )
+        }
         ColorUpdateBinder.bind(
             setColor = { color ->
                 DrawableCompat.setTint(
@@ -124,6 +148,18 @@ object ClockFloatingSheetBinder {
 
         // Clock style
         val clockStyleContent: View = view.requireViewById(R.id.clock_floating_sheet_style_content)
+        val customClockTextViewHeight =
+            if (isClockEditorEnabled) {
+                clockStyleContent
+                    .findViewById<View>(R.id.clock_customization_title_container)
+                    ?.height ?: 0
+            } else {
+                clockStyleContent
+                    .findViewById<View>(R.id.clock_customization_title_container)
+                    .isVisible = false
+                0
+            }
+
         val isClockStyleActive = {
             isFloatingSheetActive() && viewModel.selectedTab.value == Tab.STYLE
         }
@@ -136,6 +172,8 @@ object ClockFloatingSheetBinder {
         val clockStyleList: RecyclerView = view.requireViewById(R.id.clock_style_list)
         clockStyleList.initStyleList(appContext, clockStyleAdapter)
         val clockStyleListContainer: View = view.requireViewById(R.id.clock_style_list_container)
+
+        clockStyleList.initStyleList(appContext, clockStyleAdapter, view)
 
         val axisPresetSliderContainer: View =
             clockStyleContent.requireViewById(R.id.clock_face_width_container)
@@ -275,62 +313,68 @@ object ClockFloatingSheetBinder {
             lifecycleOwner = lifecycleOwner,
         )
 
-        clockStyleContent.viewTreeObserver.addOnGlobalLayoutListener(
+        clockStyleContentObserver = clockStyleContent.viewTreeObserver
+        clockStyleContentObserver?.addOnGlobalLayoutListener(
             object : OnGlobalLayoutListener {
-                override fun onGlobalLayout() {
-                    if (
-                        clockStyleListContainer.height != 0 &&
-                            axisPresetSliderContainer.height != 0 &&
-                            (_clockFloatingSheetHeights.value.clockStyleContentHeight !=
-                                clockStyleListContainer.height ||
-                                _clockFloatingSheetHeights.value.axisPresetSliderHeight !=
-                                    axisPresetSliderContainer.height)
-                    ) {
-                        _clockFloatingSheetHeights.value =
-                            _clockFloatingSheetHeights.value.copy(
-                                clockStyleContentHeight = clockStyleListContainer.height,
-                                axisPresetSliderHeight = axisPresetSliderContainer.height,
-                            )
+                    override fun onGlobalLayout() {
+                        if (
+                            clockStyleListContainer.height != 0 &&
+                                axisPresetSliderContainer.height != 0 &&
+                                (_clockFloatingSheetHeights.value.clockStyleContentHeight !=
+                                    clockStyleListContainer.height ||
+                                    _clockFloatingSheetHeights.value.axisPresetSliderHeight !=
+                                        axisPresetSliderContainer.height)
+                        ) {
+                            _clockFloatingSheetHeights.value =
+                                _clockFloatingSheetHeights.value.copy(
+                                    clockStyleContentHeight = clockStyleListContainer.height,
+                                    axisPresetSliderHeight = axisPresetSliderContainer.height,
+                                )
+                        }
+                        clockStyleContent.viewTreeObserver.removeOnGlobalLayoutListener(this)
                     }
-                    clockStyleContent.viewTreeObserver.removeOnGlobalLayoutListener(this)
                 }
-            }
+                .also { clockStyleContentOnGlobalLayoutListener = it }
         )
 
-        clockColorContent.viewTreeObserver.addOnGlobalLayoutListener(
+        clockColorContentObserver = clockColorContent.viewTreeObserver
+        clockColorContentObserver?.addOnGlobalLayoutListener(
             object : OnGlobalLayoutListener {
-                override fun onGlobalLayout() {
-                    if (
-                        clockColorContent.height != 0 &&
-                            _clockFloatingSheetHeights.value.clockColorContentHeight !=
-                                clockColorContent.height
-                    ) {
-                        _clockFloatingSheetHeights.value =
-                            _clockFloatingSheetHeights.value.copy(
-                                clockColorContentHeight = clockColorContent.height
-                            )
-                        clockColorContent.viewTreeObserver.removeOnGlobalLayoutListener(this)
+                    override fun onGlobalLayout() {
+                        if (
+                            clockColorContent.height != 0 &&
+                                _clockFloatingSheetHeights.value.clockColorContentHeight !=
+                                    clockColorContent.height
+                        ) {
+                            _clockFloatingSheetHeights.value =
+                                _clockFloatingSheetHeights.value.copy(
+                                    clockColorContentHeight = clockColorContent.height
+                                )
+                            clockColorContent.viewTreeObserver.removeOnGlobalLayoutListener(this)
+                        }
                     }
                 }
-            }
+                .also { clockColorContentOnGlobalLayoutListener = it }
         )
 
-        clockSizeContent.viewTreeObserver.addOnGlobalLayoutListener(
+        clockSizeContentObserver = clockSizeContent.viewTreeObserver
+        clockSizeContentObserver?.addOnGlobalLayoutListener(
             object : OnGlobalLayoutListener {
-                override fun onGlobalLayout() {
-                    if (
-                        clockSizeContent.height != 0 &&
-                            _clockFloatingSheetHeights.value.clockSizeContentHeight !=
-                                clockSizeContent.height
-                    ) {
-                        _clockFloatingSheetHeights.value =
-                            _clockFloatingSheetHeights.value.copy(
-                                clockSizeContentHeight = clockSizeContent.height
-                            )
+                    override fun onGlobalLayout() {
+                        if (
+                            clockSizeContent.height != 0 &&
+                                _clockFloatingSheetHeights.value.clockSizeContentHeight !=
+                                    clockSizeContent.height
+                        ) {
+                            _clockFloatingSheetHeights.value =
+                                _clockFloatingSheetHeights.value.copy(
+                                    clockSizeContentHeight = clockSizeContent.height
+                                )
+                        }
+                        clockSizeContent.viewTreeObserver.removeOnGlobalLayoutListener(this)
                     }
-                    clockSizeContent.viewTreeObserver.removeOnGlobalLayoutListener(this)
                 }
-            }
+                .also { clockSizeContentOnGlobalLayoutListener = it }
         )
 
         val clockStyleContentVerticalPadding =
@@ -342,6 +386,15 @@ object ClockFloatingSheetBinder {
         lifecycleOwner.lifecycleScope.launch {
             var currentTab: Tab? = null
             lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch {
+                    combine(optionsViewModel.selectedOption, viewModel.selectedTab, ::Pair)
+                        .collect { (selectedOption, selectedTab) ->
+                            if (selectedOption == CLOCK && selectedTab == Tab.STYLE) {
+                                viewModel.clockStyleViewUtil.refreshPresetClocks()
+                            }
+                        }
+                }
+
                 launch { viewModel.tabs.collect { tabAdapter.submitList(it) } }
 
                 launch {
@@ -370,15 +423,22 @@ object ClockFloatingSheetBinder {
                             val fromHeight = floatingSheetContainer.height
                             val toHeight =
                                 when (selectedTab) {
-                                    Tab.STYLE ->
-                                        if (shouldShowPresetSlider)
-                                            clockStyleContentHeight +
-                                                axisPresetSliderHeight +
-                                                2 * clockStyleContentVerticalPadding +
-                                                clockStyleContentSliderMargin
-                                        else
-                                            clockStyleContentHeight +
-                                                2 * clockStyleContentVerticalPadding
+                                    Tab.STYLE -> {
+                                        var styleSheetHeight =
+                                            if (shouldShowPresetSlider)
+                                                clockStyleContentHeight +
+                                                    axisPresetSliderHeight +
+                                                    2 * clockStyleContentVerticalPadding +
+                                                    clockStyleContentSliderMargin
+                                            else
+                                                clockStyleContentHeight +
+                                                    2 * clockStyleContentVerticalPadding
+
+                                        if (isClockEditorEnabled) {
+                                            styleSheetHeight += customClockTextViewHeight
+                                        }
+                                        styleSheetHeight
+                                    }
                                     Tab.COLOR -> clockColorContentHeight
                                     Tab.SIZE -> clockSizeContentHeight
                                 }
@@ -406,6 +466,17 @@ object ClockFloatingSheetBinder {
                                 toContent,
                             )
                             currentTab = selectedTab
+
+                            val isSizeTabActive = selectedTab == Tab.SIZE && enableFocusRings
+                            floatingSheetContainer.isClickable = isSizeTabActive
+                            floatingSheetContainer.isFocusable = isSizeTabActive
+                            if (isSizeTabActive) {
+                                floatingSheetContainer.setOnClickListener {
+                                    clockSizeSwitch.toggle()
+                                }
+                            } else {
+                                floatingSheetContainer.setOnClickListener(null)
+                            }
                         }
                 }
 
@@ -418,12 +489,24 @@ object ClockFloatingSheetBinder {
                 launch {
                     viewModel.clockStyleOptions.collect { styleOptions ->
                         clockStyleAdapter.setItems(styleOptions) {
-                            val dividerIndex =
-                                styleOptions.indexOfLast { it.payload?.hasPresets ?: false }
-                            var indexToFocus = styleOptions.indexOfFirst { it.isSelected.value }
-                            indexToFocus = if (indexToFocus < 0) 0 else indexToFocus
-                            (clockStyleList.layoutManager as LinearLayoutManager)
-                                .scrollToPositionWithOffset(indexToFocus, 0)
+                            val dividerIndex = styleOptions.indexOfLast {
+                                it.payload?.hasPresets ?: false
+                            }
+                            val layoutManager = clockStyleList.layoutManager as LinearLayoutManager
+                            if (isClockEditorEnabled && isInitialStyleLoad) {
+                                // focus to the first item on initial entry
+                                layoutManager.scrollToPositionWithOffset(0, 0)
+                                isInitialStyleLoad = false
+                            } else if (!isClockEditorEnabled) {
+                                // legacy behavior for non-clock editor configurations
+                                var indexToFocus = styleOptions.indexOfFirst { it.isSelected.value }
+                                indexToFocus = if (indexToFocus < 0) 0 else indexToFocus
+                                layoutManager.scrollToPositionWithOffset(indexToFocus, 0)
+                            }
+                            // Note: When isClockEditorEnabled is true and isInitialStyleLoad is
+                            // false
+                            // (e.g. returning from Clock Editor), we do NOT re-scroll or change
+                            // position.
                             clockStyleList.removeItemDecorations()
                             clockStyleList.addItemDecoration(
                                 SingleRowListItemSpacing(
@@ -604,6 +687,64 @@ object ClockFloatingSheetBinder {
                 }
             }
         }
+
+        return object : ClockFloatingSheetBinding {
+
+            override fun onDestroy() {
+                clockStyleContentObserver.safeRemove(clockStyleContentOnGlobalLayoutListener)
+                clockStyleContentObserver = null
+                clockStyleContentOnGlobalLayoutListener = null
+                clockColorContentObserver.safeRemove(clockColorContentOnGlobalLayoutListener)
+                clockColorContentObserver = null
+                clockColorContentOnGlobalLayoutListener = null
+                clockSizeContentObserver.safeRemove(clockSizeContentOnGlobalLayoutListener)
+                clockSizeContentObserver = null
+                clockSizeContentOnGlobalLayoutListener = null
+            }
+        }
+    }
+
+    private fun RecyclerView.initStyleList(
+        context: Context,
+        adapter: OptionItemAdapter2<ClockStyleModel>,
+        clockFloatingSheet: View,
+    ) {
+        val titleTextView: TextView =
+            clockFloatingSheet.requireViewById(R.id.clock_customization_title)
+        val badgeTextView: View =
+            clockFloatingSheet.requireViewById(R.id.clock_customization_new_badge)
+
+        this.adapter = adapter
+        val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
+        this.layoutManager = layoutManager
+
+        addOnScrollListener(
+            object : RecyclerView.OnScrollListener() {
+                override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                    super.onScrolled(recyclerView, dx, dy)
+
+                    val firstVisiblePosition = layoutManager.findFirstVisibleItemPosition()
+
+                    if (firstVisiblePosition != RecyclerView.NO_POSITION) {
+                        val item = adapter.getItem(firstVisiblePosition)
+                        val isCustomClock = item?.payload?.hasPresets ?: false
+                        if (isCustomClock) {
+                            titleTextView.text = context.getString(R.string.custom_clocks_label)
+                            badgeTextView.isVisible = true
+                        } else {
+                            titleTextView.text = context.getString(R.string.classic_clock_title)
+                            badgeTextView.isVisible = false
+                        }
+                    }
+                }
+            }
+        )
+    }
+
+    private fun ViewTreeObserver?.safeRemove(listener: OnGlobalLayoutListener?) {
+        if (this != null && listener != null && this.isAlive) {
+            this.removeOnGlobalLayoutListener(listener)
+        }
     }
 
     private fun updateAccessibilityStateDescription(
@@ -640,6 +781,17 @@ object ClockFloatingSheetBinder {
                 view
                     .findViewById<ImageView>(R.id.foreground)
                     ?.setImageDrawable(styleModel.thumbnail)
+
+                view.accessibilityDelegate =
+                    object : View.AccessibilityDelegate() {
+                        override fun onInitializeAccessibilityNodeInfo(
+                            host: View,
+                            info: AccessibilityNodeInfo,
+                        ) {
+                            super.onInitializeAccessibilityNodeInfo(host, info)
+                            AccessibilityNodeInfoCompat.wrap(info).setRoleDescription("button")
+                        }
+                    }
                 return@OptionItemAdapter2 null
             },
             colorUpdateViewModel = WeakReference(colorUpdateViewModel),

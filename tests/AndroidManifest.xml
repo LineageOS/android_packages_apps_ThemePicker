@@ -24,6 +24,18 @@
             android:name="com.android.wallpaper.picker.preview.ui.WallpaperPreviewActivity"
             android:resizeableActivity="false"></activity>
 
+        <activity
+            android:name="com.android.wallpaper.picker.customization.ui.CustomizationPickerActivity"
+            android:configChanges="assetsPaths|uiMode"
+            android:resizeableActivity="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/WallpaperTheme" />
+
+        <activity
+            android:name="com.android.wallpaper.WallpaperTestActivity"
+            android:resizeableActivity="false"
+            android:theme="@style/Theme.AppCompat.Light.DarkActionBar" />
+
         <uses-library android:name="android.test.runner" />
     </application>
 

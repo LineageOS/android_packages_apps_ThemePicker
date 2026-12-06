@@ -67,7 +67,7 @@ constructor(
                     val allClocks =
                         registry.getClocks().mapNotNull {
                             val clockConfig = registry.getClockPickerConfig(it.clockId)
-                            if (clockConfig != null) {
+                            if (clockConfig != null && clockConfig.isAvailable) {
                                 it.toModel(
                                     isSelected = it.clockId == activeClockId,
                                     description = clockConfig.description,
@@ -113,24 +113,23 @@ constructor(
                     val activeClockId = registry.activeClockId
                     val metadata = registry.settings?.metadata
                     val clockConfig = registry.getClockPickerConfig(activeClockId)
-                    val model =
-                        clockConfig?.let {
-                            registry
-                                .getClocks()
-                                .find { clockMetadata -> clockMetadata.clockId == activeClockId }
-                                ?.toModel(
-                                    isSelected = true,
-                                    description = it.description,
-                                    thumbnail = it.thumbnail,
-                                    isReactiveToTone = it.isReactiveToTone,
-                                    axisPresetConfig = it.presetConfig,
-                                    selectedColorId = metadata?.getSelectedColorId(),
-                                    colorTone =
-                                        metadata?.getColorTone()
-                                            ?: ClockMetadataModel.DEFAULT_COLOR_TONE_PROGRESS,
-                                    seedColor = registry.seedColor,
-                                )
-                        }
+                    val model = clockConfig?.let {
+                        registry
+                            .getClocks()
+                            .find { clockMetadata -> clockMetadata.clockId == activeClockId }
+                            ?.toModel(
+                                isSelected = true,
+                                description = it.description,
+                                thumbnail = it.thumbnail,
+                                isReactiveToTone = it.isReactiveToTone,
+                                axisPresetConfig = it.presetConfig,
+                                selectedColorId = metadata?.getSelectedColorId(),
+                                colorTone =
+                                    metadata?.getColorTone()
+                                        ?: ClockMetadataModel.DEFAULT_COLOR_TONE_PROGRESS,
+                                seedColor = registry.seedColor,
+                            )
+                    }
                     trySend(model)
                 }
 

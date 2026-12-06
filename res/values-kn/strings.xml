@@ -20,6 +20,8 @@
     <string name="app_name" msgid="1647136562008520313">"ವಾಲ್‌ಪೇಪರ್ ಮತ್ತು ಶೈಲಿ"</string>
     <string name="theme_title" msgid="2144932106319405101">"ಶೈಲಿ"</string>
     <string name="clock_title" msgid="2126046720254613991">"ಗಡಿಯಾರ"</string>
+    <string name="customization_feature_new_label" msgid="6877387451947645716">"ಹೊಸತು"</string>
+    <string name="classic_clock_title" msgid="8269505353897926791">"ಕ್ಲಾಸಿಕ್ ಗಡಿಯಾರ"</string>
     <string name="clock_description" msgid="3563839327378948">"ಕಸ್ಟಮ್ ವಾಚ್ ಪಿಕ್"</string>
     <string name="clock_picker_entry_content_description" msgid="8377139273468595734">"ಕಸ್ಟಮ್ ಗಡಿಯಾರ ಬದಲಿಸಿ"</string>
     <string name="select_clock_action_description" msgid="5025888763471843648">"ಕ್ಲಾಕ್ ಫೇಸ್ ಆಯ್ಕೆ <xliff:g id="ID_1">%1$s</xliff:g>"</string>
@@ -54,6 +56,7 @@
     <string name="clock_style_update_toast" msgid="6933583129162805444">"ಶೈಲಿಯನ್ನು <xliff:g id="ID_1">%1$s</xliff:g> ಗೆ ಬದಲಾಯಿಸಲಾಗಿದೆ. ರದ್ದುಗೊಳಿಸಲು ಮತ್ತೊಮ್ಮೆ ಟ್ಯಾಪ್ ಮಾಡಿ."</string>
     <string name="clock_style_round" msgid="261319982647730366">"ಸುತ್ತು"</string>
     <string name="clock_style_sharp" msgid="453991773733285628">"ಚೂಪಾಗಿರುವ"</string>
+    <string name="custom_clocks_title" msgid="7059132790140697075">"ಕಸ್ಟಮ್ ಕ್ಲಾಕ್‌ಗಳು"</string>
     <string name="grid_title" msgid="1688173478777254123">"ಆ್ಯಪ್ ಗ್ರಿಡ್"</string>
     <string name="shape_and_grid_title" msgid="9092477491363761054">"ಆ್ಯಪ್ ಆಕಾರ ಮತ್ತು ಲೇಔಟ್"</string>
     <string name="grid_layout" msgid="370175667652663686">"ಲೇಔಟ್"</string>
@@ -68,6 +71,7 @@
     <string name="app_names" msgid="708691253698583169">"ಹೆಸರುಗಳು"</string>
     <string name="show_app_names" msgid="522703901790555973">"ಆ್ಯಪ್ ಹೆಸರುಗಳನ್ನು ತೋರಿಸಿ"</string>
     <string name="app_icons_style" msgid="993356162262531521">"ಸ್ಟೈಲ್"</string>
+    <string name="custom_icons_title" msgid="4854015211478536196">"ಕಸ್ಟಮ್ ಐಕಾನ್‌ಗಳು"</string>
     <string name="apply_theme_btn" msgid="6293081192321303991">"ಅನ್ವಯಿಸಿ"</string>
     <string name="edit_custom_theme_lbl" msgid="5211377705710775224">"ಎಡಿಟ್ ಮಾಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ"</string>
     <string name="keep_my_wallpaper" msgid="8012385376769568517">"ಪ್ರಸ್ತುತ ವಾಲ್‌ಪೇಪರ್ ಅನ್ನು ಉಳಿಸಿ"</string>
@@ -141,14 +145,51 @@
     <string name="wallpaper_color_title" msgid="5687965239180986458">"ವಾಲ್‌ಪೇಪರ್ ಬಣ್ಣ"</string>
     <string name="preset_color_tab" msgid="3133391839341329314">"ಮೂಲ ಬಣ್ಣಗಳು"</string>
     <string name="preset_color_tab_2" msgid="1444107326712562538">"ಇತರ ಬಣ್ಣಗಳು"</string>
+    <string name="preset_color_tab_2_desktop" msgid="7154525120740454700">"ಇತರೆ"</string>
     <string name="preset_color_subheader" msgid="8230588536141279371">"ನಿಮ್ಮ ಐಕಾನ್‌ಗಳು, ಗಡಿಯಾರ ಮತ್ತು ಹೆಚ್ಚಿನವುಗಳಿಗಾಗಿ ಯಾವುದೇ ಬಣ್ಣವನ್ನು ಆರಿಸಿ"</string>
     <string name="color_changed" msgid="7029571720331641235">"ಬಣ್ಣ ಬದಲಾಗಿದೆ"</string>
     <string name="adaptive_color_title" msgid="1336508599235896205">"ಡೈನಾಮಿಕ್"</string>
     <string name="freeform_color_title" msgid="7237399756373189892">"ನಿಮ್ಮ ಬಣ್ಣಗಳು"</string>
+    <string name="freeform_color_title_desktop" msgid="7024330018915389359">"ಕಸ್ಟಮ್"</string>
     <string name="wallpaper_color_title_2" msgid="5292059876778066808">"ನಿಮ್ಮ ವಾಲ್‌ಪೇಪರ್‌ ಬಣ್ಣಗಳು"</string>
+    <string name="wallpaper_color_title_2_desktop" msgid="6943827919181495825">"ವಾಲ್‌ಪೇಪರ್"</string>
     <string name="cmf_color_title" msgid="3224736567184119951">"ಹಾರ್ಡ್‌ವೇರ್ ಬಣ್ಣಗಳು"</string>
+    <string name="cmf_color_title_desktop" msgid="1089687868478363300">"ಹಾರ್ಡ್‌ವೇರ್"</string>
     <string name="color_picker_title" msgid="6666830057938082864">"ಸಿಸ್ಟಂ ಬಣ್ಣಗಳು"</string>
+    <string name="selected_state_description" msgid="3217357686885201307">"ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ"</string>
+    <string name="freeform_color_picker_button" msgid="6106162554762380742">"ಫ್ರೀಫಾರ್ಮ್ ಬಣ್ಣದ ಆಯ್ಕೆಮಾಡುವಿಕೆಯನ್ನು ನಮೂದಿಸಿ"</string>
+    <string name="variant_color_picker_button" msgid="8072431429770422477">"ವೇರಿಯಂಟ್ ಪಿಕರ್ ಅನ್ನು ನಮೂದಿಸಿ"</string>
+    <string name="freeform_color_picker_hue_slider" msgid="1139420265446030583">"ಹ್ಯೂ: <xliff:g id="ID_1">%1$s</xliff:g>, <xliff:g id="ID_2">%2$s</xliff:g>"</string>
+  <string-array name="freeform_color_picker_hue_names">
+    <item msgid="5835042871503147497">"ಗುಲಾಬಿ"</item>
+    <item msgid="6895631739042914334">"ಕೆಂಪು"</item>
+    <item msgid="8585651661434923173">"ಕಿತ್ತಳೆ"</item>
+    <item msgid="7291781570752099630">"ಹಳದಿ"</item>
+    <item msgid="4269877837617490524">"ಹಳದಿ-ಹಸಿರು ಬಣ್ಣ"</item>
+    <item msgid="4054762235264405649">"ಹಸಿರು"</item>
+    <item msgid="5132930899182447486">"ಟೀಲ್"</item>
+    <item msgid="645249800469006777">"ಸಯನ್"</item>
+    <item msgid="4194126576052273514">"ನೀಲಿ"</item>
+    <item msgid="8563395695179781885">"ಇಂಡಿಗೊ"</item>
+    <item msgid="2686907042943006210">"ನೇರಳೆ"</item>
+    <item msgid="3570101987158965327">"ಗುಲಾಬಿ"</item>
+  </string-array>
+    <string name="anim_playing" msgid="6661969309306613212">"ಪ್ಲೇ ಆಗುತ್ತಿದೆ"</string>
+    <string name="anim_paused" msgid="487123960668916332">"ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ"</string>
+    <string name="play_preview_anim" msgid="6743277541547799195">"ಪೂರ್ವವೀಕ್ಷಣೆಯನ್ನು ಪ್ಲೇ ಮಾಡಿ"</string>
+    <string name="pause_preview_anim" msgid="1344832462059850579">"ಪೂರ್ವವೀಕ್ಷಣೆಯನ್ನು ವಿರಾಮಗೊಳಿಸಿ"</string>
+    <string name="color_picker_preview_anim_toast" msgid="1738298801721258322">"ಪೂರ್ವವೀಕ್ಷಣೆಯನ್ನು <xliff:g id="ID_1">%1$s</xliff:g>. ಟಾಗಲ್ ಮಾಡಲು ಮತ್ತೊಮ್ಮೆ ಟ್ಯಾಪ್ ಮಾಡಿ."</string>
     <string name="system_colors_title" msgid="8011422955674152731">"ಬಣ್ಣಗಳು"</string>
+    <string name="color_picker_skeleton_shade_home" msgid="3531901939391891480">"HomeStudio"</string>
+    <string name="color_picker_skeleton_shade_wifi" msgid="2182223597985863402">"ವೈಫೈ"</string>
+    <string name="color_picker_skeleton_shade_notification" msgid="2075486426589419770">"ಪ್ರೆಸೆಂಟೇಶನ್ ಅನ್ನು ಅಂತಿಮಗೊಳಿಸಿ"</string>
+    <string name="skeleton_widget_picker_title" msgid="5013511124876366417">"ವಿಜೆಟ್‌ಗಳು"</string>
+    <string name="skeleton_widget_picker_featured_title" msgid="1664931780631777047">"ಫೀಚರ್ ಆಗಿರುವುದು"</string>
+    <string name="skeleton_widget_picker_featured_subtitle" msgid="7012273906348224625">"4 ವಿಜೆಟ್‌ಗಳು"</string>
+    <string name="skeleton_widget_picker_contacts" msgid="1780582269645729016">"ಸಂಪರ್ಕಗಳು"</string>
+    <string name="skeleton_widget_picker_calendar" msgid="8710041420207821715">"Calendar"</string>
+    <string name="skeleton_widget_picker_calendar_title" msgid="6297352857318942091">"ಜನವರಿ"</string>
+    <string name="skeleton_widget_picker_drive" msgid="722962931985040416">"Drive"</string>
     <string name="screen_saver_title" msgid="4178511806237734356">"ಸ್ಕ್ರೀನ್ ಸೇವರ್"</string>
     <string name="keyguard_slot_name_bottom_start" msgid="8747677880200629719">"ಎಡ ಶಾರ್ಟ್‌ಕಟ್"</string>
     <string name="keyguard_slot_name_bottom_end" msgid="2525487375680217083">"ಬಲ ಶಾರ್ಟ್‌ಕಟ್"</string>
@@ -165,6 +206,8 @@
     <string name="color_contrast_high_title" msgid="5554685752479470200">"ಹೆಚ್ಚು"</string>
     <string name="keyguard_quick_affordance_two_selected_template" msgid="1757099194522296363">"<xliff:g id="FIRST">%1$s</xliff:g>, <xliff:g id="SECOND">%2$s</xliff:g>"</string>
     <string name="keyguard_quick_affordance_none_selected" msgid="8494127020144112003">"ಯಾವುದೂ ಅಲ್ಲ"</string>
+    <string name="keyguard_quick_affordance_delete_dialog_confirm_button" msgid="1134693818850874838">"ಅಳಿಸಿ"</string>
+    <string name="content_description_quick_affordance_delete_confirm_button" msgid="247672700437729529">"ಅಳಿಸಿ"</string>
     <string name="show_notifications_on_lock_screen" msgid="4157744243084646720">"ಲಾಕ್ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ಅಧಿಸೂಚನೆಗಳನ್ನು ತೋರಿಸಿ"</string>
     <string name="lock_screen_notifications_section_title" msgid="906673283764252102">"ಲಾಕ್‌ ಸ್ಕ್ರೀನ್ ಮೇಲೆ ನೋಟಿಫಿಕೇಶನ್"</string>
     <string name="lock_screen_notifications_section_description" msgid="3321937285144466046">"ನೋಟಿಫಿಕೇಶನ್‌ ಹೇಗೆ ಕಾಣಿಸಬೇಕು, ಏನು ತೋರಿಸಬೇಕು ಎಂಬುದನ್ನು ನಿರ್ವಹಿಸಿ"</string>
@@ -175,6 +218,11 @@
     <string name="content_description_neutral_color_option" msgid="3385443834001275301">"ಪ್ರಾಥಮಿಕ ತಟಸ್ಥ ಥೀಮ್"</string>
     <string name="content_description_vibrant_color_option" msgid="2230249305878632821">"ಪ್ರಾಥಮಿಕ ವೈಬ್ರೆಂಟ್ ಥೀಮ್"</string>
     <string name="content_description_expressive_color_option" msgid="6081295313456341282">"ಪ್ರಾಥಮಿಕ ಅಭಿವ್ಯಕ್ತಿಶೀಲ ಥೀಮ್"</string>
+    <string name="content_description_freeform_color_option" msgid="4093271514429738511">"ನಿಮ್ಮ ಕಸ್ಟಮ್ ಬಣ್ಣ"</string>
+    <string name="content_description_primary_wallpaper_color" msgid="6846679699315876872">"ಪ್ರಾಥಮಿಕ ವಾಲ್‌ಪೇಪರ್ ಬಣ್ಣ"</string>
+    <string name="content_description_secondary_wallpaper_color" msgid="4781112721064652911">"ದ್ವಿತೀಯ ವಾಲ್‌ಪೇಪರ್ ಬಣ್ಣ"</string>
+    <string name="content_description_tertiary_wallpaper_color" msgid="1101154354164415633">"ತೃತೀಯ ವಾಲ್‌ಪೇಪರ್ ಬಣ್ಣ"</string>
+    <string name="content_description_quaternary_wallpaper_color" msgid="3249706478251182296">"ಕ್ವಾಟರ್ನರಿ ವಾಲ್‌ಪೇಪರ್ ಬಣ್ಣ"</string>
     <string name="color_variant_option_label_neutral" msgid="4412085293640372330">"ನ್ಯೂಟ್ರಲ್"</string>
     <string name="color_variant_option_label_soft" msgid="5073290767548293847">"ಸಾಫ್ಟ್"</string>
     <string name="color_variant_option_label_bright" msgid="3764688816491282376">"ಬ್ರೈಟ್"</string>
@@ -187,7 +235,9 @@
     <string name="scroll_forward_and_select" msgid="6156132388656395769">"ಬೇರೊಂದು ಕ್ಲಾಕ್ ಫೇಸ್ ಅನ್ನು ಆಯ್ಕೆಮಾಡಲು ಎಡಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ"</string>
     <string name="scroll_backward_and_select" msgid="5472202348434803757">"ಬೇರೊಂದು ಕ್ಲಾಕ್ ಫೇಸ್ ಅನ್ನು ಆಯ್ಕೆಮಾಡಲು ಬಲಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ"</string>
     <string name="custom_clocks_label" msgid="8168419717593569347">"ಕಸ್ಟಮ್ ಕ್ಲಾಕ್‌ಗಳು"</string>
+    <string name="custom_clocks_new_badge" msgid="348511244904094222">"ಹೊಸತು"</string>
     <string name="clock_face_width" msgid="5818129719338363570">"ಗಡಿಯಾರದ ಮುಖದ ಅಗಲ"</string>
     <string name="enabled_slider_state_description_template" msgid="110185389957126478">"%1$d, %2$d ರಿಂದ %3$d ನ ಶ್ರೇಣಿಯಲ್ಲಿದೆ"</string>
     <string name="disabled_slider_state_description_template" msgid="660230299054431711">"ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ, %1$d, %2$d ರಿಂದ %3$d ನ ಶ್ರೇಣಿಯಲ್ಲಿದೆ"</string>
+    <string name="preset_clock_selection_template" msgid="3291201448248534856">"ಮೊದಲೇ ಕಾನ್ಫಿಗರ್ ಮಾಡಿದ ಗಡಿಯಾರ %1$d, ಗಡಿಯಾರ ಎಡಿಟರ್ ಮೂಲಕ ತೆರೆಯಲು ಆಯ್ಕೆಮಾಡಿ"</string>
 </resources>

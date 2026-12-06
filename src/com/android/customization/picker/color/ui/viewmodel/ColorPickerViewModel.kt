@@ -20,6 +20,8 @@ import android.content.theming.ThemeStyle
 import android.util.Log
 import com.android.customization.model.color.ColorOption
 import com.android.customization.model.color.ColorOptionImpl
+import com.android.customization.model.color.ColorProviderUtil
+import com.android.customization.model.color.ColorProviderUtil.COLOR_SOURCE_PRESET
 import com.android.customization.model.color.ColorProviderUtil.hueToColorOption
 import com.android.customization.module.logging.ThemesUserEventLogger
 import com.android.customization.picker.color.domain.interactor.ColorPickerInteractor
@@ -31,6 +33,7 @@ import com.android.wallpaper.picker.common.text.ui.viewmodel.Text
 import com.android.wallpaper.picker.customization.ui.viewmodel.ColorUpdateViewModel
 import com.android.wallpaper.picker.customization.ui.viewmodel.FloatingToolbarTabViewModel
 import com.android.wallpaper.picker.option.ui.viewmodel.OptionItemViewModel2
+import com.android.wallpaper.util.DisplayUtils
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -43,11 +46,11 @@ import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.flow.stateIn
@@ -60,14 +63,17 @@ import kotlinx.coroutines.withTimeout
 class ColorPickerViewModel
 @AssistedInject
 constructor(
-    @ApplicationContext context: Context,
+    @ApplicationContext private val context: Context,
     private val colorUpdateViewModel: ColorUpdateViewModel,
     private val interactor: ColorPickerInteractor,
     private val logger: ThemesUserEventLogger,
+    private val displayUtils: DisplayUtils,
     baseFlags: BaseFlags,
     @Assisted private val viewModelScope: CoroutineScope,
 ) {
+    private val isColorPickerUpdateEnabled = baseFlags.isColorPickerUpdateEnabled()
     val selectedColorOption = interactor.selectedColorOption
+    val selectedColorOptionKey = selectedColorOption.map { it?.getKey() }
 
     // The overriding color on the color picker landing screen
     private val _overridingColorOption = MutableStateFlow<ColorOption?>(null)
@@ -80,16 +86,24 @@ constructor(
             }
             .distinctUntilChanged()
 
-    // Used in updated variant & freeform picker
-    val previewingColorOptionKey = previewingColorOption.map { it?.getKey() }
-
     /**
      * Returns a key to uniquely identify the color option for equivalence. This function only
      * compares source and seed color, and is meant to be used in the color seed & variant picker.
      */
     private fun ColorOption.getKey(): String {
-        return "${this.source}::${this.seedColor}"
+        return "${this.source}::${this.seedColors}"
     }
+
+    /**
+     * Returns whether UI color should be updated when the user previews a color option. For a large
+     * screen or unfolded display, the picker is displayed with the settings side bar, which does
+     * not adapt to color preview, therefore disable UI color preview in the picker.
+     *
+     * @param context Must be a context that is associated with a display, such as an Activity or a
+     *   context created via createDisplayContext(android.view.Display).
+     */
+    fun isUiColorPreviewEnabled(context: Context) =
+        !displayUtils.isLargeScreenOrUnfoldedDisplay(context)
 
     // Screen, used in updated variant & freeform picker
     enum class Screen {
@@ -101,26 +115,46 @@ constructor(
     private val _currentScreen = MutableStateFlow(Screen.LANDING)
     val currentScreen = _currentScreen.asStateFlow()
 
-    fun setScreen(screen: Screen) {
+    private fun setScreen(screen: Screen) {
         _currentScreen.value = screen
     }
 
+    fun navigateToLanding() {
+        setScreen(Screen.LANDING)
+    }
+
     // Slider values, used in freeform picker
-    private val selectedHue = interactor.freeformColorHue
-    private val overrideHue = MutableStateFlow<Float?>(null)
+    val selectedHue = interactor.freeformColorHue
+    // Hue selected but not yet confirmed by user, this is reset to null if the user cancels
+    private val _tempOverridingHue = MutableStateFlow<Float?>(null)
+    private val _overridingHue = MutableStateFlow<Float?>(null)
+    val overridingHue =
+        combine(_overridingHue, _tempOverridingHue) { saved, temp -> temp ?: saved }
+            .distinctUntilChanged()
     val hueSliderPosition =
-        combine(selectedHue, overrideHue) { selected, override ->
-            override ?: selected ?: HUE_INIT_VALUE
+        combine(selectedColorOption, overridingColorOption, selectedHue, overridingHue) {
+            selectedColorOption,
+            overridingColorOption,
+            selectedHue,
+            overridingHue ->
+            getHueSliderPosition(
+                selectedHue = selectedHue,
+                overridingHue = overridingHue,
+                selectedColorOption = selectedColorOption,
+                overridingColorOption = overridingColorOption,
+            )
         }
-    // The freeform color selected but not yet confirmed by user
-    private val tempFreeformColorOption = hueSliderPosition.map { hue -> hueToColorOption(hue) }
     // The overriding color across screens, including the freeform color screen
     val tempOverridingColorOption =
-        currentScreen.flatMapLatest {
-            when (it) {
-                Screen.FREEFORM_PICKER -> tempFreeformColorOption
-                else -> _overridingColorOption
-            }
+        combine(overridingColorOption, hueSliderPosition, currentScreen) {
+            overridingColorOption,
+            hue,
+            currentScreen ->
+            getCurrentScreenOverridingColorOption(
+                currentScreen = currentScreen,
+                hue = hue,
+                overridingColorOption = overridingColorOption,
+            )
         }
     // The color being previewed across screens, including the freeform color screen
     val tempPreviewingColorOption =
@@ -129,19 +163,124 @@ constructor(
             }
             .distinctUntilChanged()
 
+    fun getPreviewingColorOptionKey(
+        selectedColorOption: ColorOption?,
+        overridingColorOption: ColorOption?,
+    ): String? {
+        val previewingColorOption = overridingColorOption ?: selectedColorOption
+        return previewingColorOption?.getKey()
+    }
+
+    private fun getFreeformColorOptionKey(hue: Float): String {
+        return "$COLOR_SOURCE_PRESET::${ColorProviderUtil.hueToColorSeeds(hue)}"
+    }
+
+    private fun getCurrentScreenOverridingColorOption(
+        currentScreen: Screen,
+        hue: Float,
+        overridingColorOption: ColorOption?,
+    ): ColorOption? {
+        return if (currentScreen == Screen.FREEFORM_PICKER) {
+            hueToColorOption(
+                context = context,
+                hue = hue,
+                isUsingThemeService = interactor.isUsingThemeService,
+                isColorPickerUpdateEnabled = isColorPickerUpdateEnabled,
+            )
+        } else {
+            overridingColorOption
+        }
+    }
+
+    fun getCurrentScreenPreviewingColorOption(
+        currentScreen: Screen,
+        selectedHue: Float?,
+        overridingHue: Float?,
+        selectedColorOption: ColorOption?,
+        overridingColorOption: ColorOption?,
+    ): ColorOption? {
+        return getCurrentScreenOverridingColorOption(
+            currentScreen = currentScreen,
+            hue =
+                getHueSliderPosition(
+                    selectedHue = selectedHue,
+                    overridingHue = overridingHue,
+                    selectedColorOption = selectedColorOption,
+                    overridingColorOption = overridingColorOption,
+                ),
+            overridingColorOption = overridingColorOption,
+        ) ?: selectedColorOption
+    }
+
+    fun getHueSliderPosition(
+        selectedHue: Float?,
+        overridingHue: Float?,
+        selectedColorOption: ColorOption?,
+        overridingColorOption: ColorOption?,
+    ): Float {
+        return overridingHue
+            ?: getInitialHue(selectedHue, selectedColorOption, overridingColorOption)
+    }
+
+    private fun getInitialHue(
+        selectedHue: Float?,
+        selectedColorOption: ColorOption?,
+        overridingColorOption: ColorOption?,
+    ): Float {
+        val previewingColorOption = overridingColorOption ?: selectedColorOption
+        val previewingColorOptionKey =
+            getPreviewingColorOptionKey(selectedColorOption, overridingColorOption)
+        val freeformColorOptionKey = selectedHue?.let { getFreeformColorOptionKey(it) }
+        val isFreeformColorSelected = freeformColorOptionKey == previewingColorOptionKey
+
+        val initialHue =
+            if (isFreeformColorSelected) {
+                selectedHue
+            } else {
+                val previewingColor = previewingColorOption?.seedColors?.get(0)
+                previewingColor?.let { ColorProviderUtil.colorIntToHue(previewingColor).toFloat() }
+            }
+        return initialHue ?: HUE_INIT_VALUE
+    }
+
+    fun navigateToFreeformPicker() {
+        val style = previewingStyle.value
+        _tempOverridingStyle.value =
+            if (styleOptions.contains(style)) style
+            else ColorProviderUtil.DEFAULT_FREEFORM_COLOR_STYLE
+        setScreen(Screen.FREEFORM_PICKER)
+    }
+
     fun updateHue(hue: Float) {
-        overrideHue.value = hue
+        _tempOverridingHue.value = hue
     }
 
     fun cancelFreeformColor() {
-        overrideHue.value = null
+        _tempOverridingStyle.value = null
+        _tempOverridingHue.value = null
     }
 
     fun confirmFreeformColor() {
-        val hue = overrideHue.value ?: if (selectedHue.value == null) HUE_INIT_VALUE else null
+        val hue =
+            _tempOverridingHue.value ?: if (selectedHue.value == null) HUE_INIT_VALUE else null
         hue?.let {
-            interactor.saveFreeformColor(it)
-            _overridingColorOption.value = hueToColorOption(it)
+            interactor.updateFreeformColor(hue)
+            _overridingHue.value = hue
+            _tempOverridingHue.value = null
+            // Keep style the same when applying freeform color
+            var newStyle = _tempOverridingStyle.value
+            if (newStyle == ColorProviderUtil.DEFAULT_FREEFORM_COLOR_STYLE) {
+                newStyle = null
+            }
+            _overridingStyle.value = newStyle
+            _tempOverridingStyle.value = null
+            _overridingColorOption.value =
+                hueToColorOption(
+                    context = context,
+                    hue = it,
+                    isUsingThemeService = interactor.isUsingThemeService,
+                    isColorPickerUpdateEnabled = isColorPickerUpdateEnabled,
+                )
         }
     }
 
@@ -162,7 +301,7 @@ constructor(
                 overridingColor ->
                 getPreviewingStyle(selectedStyle, overridingStyle, selectedColor, overridingColor)
             }
-            .distinctUntilChanged()
+            .stateIn(scope = viewModelScope, started = SharingStarted.Eagerly, initialValue = null)
 
     @ThemeStyle.Type
     fun getPreviewingStyle(
@@ -183,6 +322,10 @@ constructor(
                 // Otherwise, use the system selected style
                 selectedStyle
             }
+    }
+
+    fun navigateToVariantPicker() {
+        setScreen(Screen.VARIANT_PICKER)
     }
 
     fun onStyleOptionClick(@ThemeStyle.Type style: Int) {
@@ -338,12 +481,14 @@ constructor(
      * change updates, which are applied with a latency.
      */
     val onApply: Flow<(suspend () -> Unit)?> =
-        if (baseFlags.isColorPickerUpdateEnabled()) {
-            combine(selectedColorOption, overridingColorOption, selectedStyle, overridingStyle) {
-                selectedColor,
-                overridingColor,
+        if (isColorPickerUpdateEnabled) {
+            combine(
+                selectedColorOption,
+                overridingColorOption,
                 selectedStyle,
-                overridingStyle ->
+                overridingStyle,
+                overridingHue,
+            ) { selectedColor, overridingColor, selectedStyle, overridingStyle, overridingHue ->
                 val colorNeedsUpdate =
                     overridingColor != null && !overridingColor.isEquivalent(selectedColor)
                 val styleNeedsUpdate = overridingStyle != null && overridingStyle != selectedStyle
@@ -351,15 +496,18 @@ constructor(
                 if ((colorNeedsUpdate || styleNeedsUpdate) && colorOption != null) {
                     val style = overridingStyle ?: colorOption.style
                     {
+                        overridingHue?.let { interactor.saveFreeformColor(it) }
                         applyAndWaitForColorUpdate(
                             apply = { interactor.apply(colorOption, style) },
                             onSuccess = {
+                                // TODO(b/488057749): consider updating logging for multiple seed
+                                //  colors
                                 logger.logThemeColorApplied(
                                     colorOption.sourceForLogging,
                                     // TODO(b/473022455): centralize logging in
                                     //  ThemesUserEventLogger
                                     ThemeStyle.toString(style).hashCode(),
-                                    colorOption.seedColor,
+                                    colorOption.seedColors[0],
                                 )
                             },
                         )
@@ -379,7 +527,7 @@ constructor(
                                     logger.logThemeColorApplied(
                                         it.sourceForLogging,
                                         it.styleForLogging,
-                                        it.seedColor,
+                                        it.seedColors[0],
                                     )
                                 },
                             )
@@ -420,6 +568,9 @@ constructor(
         _overridingColorOption.value = null
         _overridingStyle.value = null
         _tempOverridingStyle.value = null
+        _overridingHue.value = null
+        _tempOverridingHue.value = null
+        interactor.resetFreeformColor()
     }
 
     /** The list of all available color options for the selected Color Type. */

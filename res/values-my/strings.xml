@@ -20,6 +20,8 @@
     <string name="app_name" msgid="1647136562008520313">"နောက်ခံနှင့် ပုံစံ"</string>
     <string name="theme_title" msgid="2144932106319405101">"ပုံစံ"</string>
     <string name="clock_title" msgid="2126046720254613991">"နာရီ"</string>
+    <string name="customization_feature_new_label" msgid="6877387451947645716">"အသစ်"</string>
+    <string name="classic_clock_title" msgid="8269505353897926791">"ဂန္ထဝင်နာရီ"</string>
     <string name="clock_description" msgid="3563839327378948">"စိတ်ကြိုက်နာရီရွေးပါ"</string>
     <string name="clock_picker_entry_content_description" msgid="8377139273468595734">"စိတ်ကြိုက်နာရီ ပြောင်းနိုင်သည်"</string>
     <string name="select_clock_action_description" msgid="5025888763471843648">"နာရီဒိုင်ခွက် ရွေးစရာ <xliff:g id="ID_1">%1$s</xliff:g>"</string>
@@ -54,6 +56,7 @@
     <string name="clock_style_update_toast" msgid="6933583129162805444">"ပုံစံကို <xliff:g id="ID_1">%1$s</xliff:g> သို့ ပြောင်းလိုက်သည်။ နောက်ပြန်ရန် ထပ်တို့ပါ။"</string>
     <string name="clock_style_round" msgid="261319982647730366">"အဝိုင်း"</string>
     <string name="clock_style_sharp" msgid="453991773733285628">"အချွန်"</string>
+    <string name="custom_clocks_title" msgid="7059132790140697075">"စိတ်ကြိုက်နာရီများ"</string>
     <string name="grid_title" msgid="1688173478777254123">"အက်ပ်ဇယား"</string>
     <string name="shape_and_grid_title" msgid="9092477491363761054">"အက်ပ်ပုံစံ၊ အပြင်အဆင်"</string>
     <string name="grid_layout" msgid="370175667652663686">"အပြင်အဆင်"</string>
@@ -68,6 +71,7 @@
     <string name="app_names" msgid="708691253698583169">"အမည်များ"</string>
     <string name="show_app_names" msgid="522703901790555973">"အက်ပ်အမည်များ ပြပါ"</string>
     <string name="app_icons_style" msgid="993356162262531521">"ပုံစံ"</string>
+    <string name="custom_icons_title" msgid="4854015211478536196">"စိတ်ကြိုက်သင်္ကေတများ"</string>
     <string name="apply_theme_btn" msgid="6293081192321303991">"အသုံးပြုရန်"</string>
     <string name="edit_custom_theme_lbl" msgid="5211377705710775224">"တည်းဖြတ်ရန် တို့ပါ"</string>
     <string name="keep_my_wallpaper" msgid="8012385376769568517">"လက်ရှိနောက်ခံပုံ ဆက်ထားရန်"</string>
@@ -141,30 +145,69 @@
     <string name="wallpaper_color_title" msgid="5687965239180986458">"နောက်ခံအရောင်"</string>
     <string name="preset_color_tab" msgid="3133391839341329314">"အခြေခံအရောင်များ"</string>
     <string name="preset_color_tab_2" msgid="1444107326712562538">"အခြားအရောင်များ"</string>
+    <string name="preset_color_tab_2_desktop" msgid="7154525120740454700">"အခြား"</string>
     <string name="preset_color_subheader" msgid="8230588536141279371">"သင်္ကေတ၊ နာရီစသည်တို့အတွက် အရောင်ရွေးပါ"</string>
     <string name="color_changed" msgid="7029571720331641235">"အရောင် ပြောင်းလိုက်ပါပြီ"</string>
     <string name="adaptive_color_title" msgid="1336508599235896205">"ပြောင်းနိုင်သော"</string>
     <string name="freeform_color_title" msgid="7237399756373189892">"သင့်အရောင်များ"</string>
+    <string name="freeform_color_title_desktop" msgid="7024330018915389359">"စိတ်ကြိုက်"</string>
     <string name="wallpaper_color_title_2" msgid="5292059876778066808">"နောက်ခံအရောင်များ"</string>
+    <string name="wallpaper_color_title_2_desktop" msgid="6943827919181495825">"နောက်ခံ"</string>
     <string name="cmf_color_title" msgid="3224736567184119951">"ဟာ့ဒ်ဝဲအရောင်များ"</string>
+    <string name="cmf_color_title_desktop" msgid="1089687868478363300">"ဟာ့ဒ်ဝဲ"</string>
     <string name="color_picker_title" msgid="6666830057938082864">"စနစ်အရောင်"</string>
+    <string name="selected_state_description" msgid="3217357686885201307">"ရွေးထားသည်"</string>
+    <string name="freeform_color_picker_button" msgid="6106162554762380742">"စိတ်ကြိုက်ပြင်နိုင်သော အရောင်ရွေးစနစ်သို့ ဝင်ရန်"</string>
+    <string name="variant_color_picker_button" msgid="8072431429770422477">"မူကွဲရွေးစနစ်သို့ ဝင်ရန်"</string>
+    <string name="freeform_color_picker_hue_slider" msgid="1139420265446030583">"အရောင်အသွေး- <xliff:g id="ID_1">%1$s</xliff:g>၊ <xliff:g id="ID_2">%2$s</xliff:g>"</string>
+  <string-array name="freeform_color_picker_hue_names">
+    <item msgid="5835042871503147497">"နှင်းဆီ"</item>
+    <item msgid="6895631739042914334">"အနီ"</item>
+    <item msgid="8585651661434923173">"လိမ္မော်"</item>
+    <item msgid="7291781570752099630">"အဝါ"</item>
+    <item msgid="4269877837617490524">"စိမ်းဝါ"</item>
+    <item msgid="4054762235264405649">"အစိမ်း"</item>
+    <item msgid="5132930899182447486">"စိမ်းပြာရင့်"</item>
+    <item msgid="645249800469006777">"စိမ်းပြာ"</item>
+    <item msgid="4194126576052273514">"အပြာ"</item>
+    <item msgid="8563395695179781885">"မဲနယ်ရောင်"</item>
+    <item msgid="2686907042943006210">"ခရမ်း"</item>
+    <item msgid="3570101987158965327">"ပန်းရောင်"</item>
+  </string-array>
+    <string name="anim_playing" msgid="6661969309306613212">"ဖွင့်နေသည်"</string>
+    <string name="anim_paused" msgid="487123960668916332">"ခဏရပ်ထားသည်"</string>
+    <string name="play_preview_anim" msgid="6743277541547799195">"အစမ်းဖွင့်ရန်"</string>
+    <string name="pause_preview_anim" msgid="1344832462059850579">"အစမ်းပြကွက် ခဏရပ်ရန်"</string>
+    <string name="color_picker_preview_anim_toast" msgid="1738298801721258322">"အစမ်းပြကွက် <xliff:g id="ID_1">%1$s</xliff:g>။ ပြောင်းရန် ထပ်တို့ပါ။"</string>
     <string name="system_colors_title" msgid="8011422955674152731">"အရောင်များ"</string>
+    <string name="color_picker_skeleton_shade_home" msgid="3531901939391891480">"HomeStudio"</string>
+    <string name="color_picker_skeleton_shade_wifi" msgid="2182223597985863402">"WiFi"</string>
+    <string name="color_picker_skeleton_shade_notification" msgid="2075486426589419770">"တင်ပြချက်ကို အပြီးသတ်ရန်"</string>
+    <string name="skeleton_widget_picker_title" msgid="5013511124876366417">"ဝိဂျက်များ"</string>
+    <string name="skeleton_widget_picker_featured_title" msgid="1664931780631777047">"အသားပေးဖော်ပြထားသည်များ"</string>
+    <string name="skeleton_widget_picker_featured_subtitle" msgid="7012273906348224625">"ဝိဂျက် ၄ ခု"</string>
+    <string name="skeleton_widget_picker_contacts" msgid="1780582269645729016">"အဆက်အသွယ်များ"</string>
+    <string name="skeleton_widget_picker_calendar" msgid="8710041420207821715">"Calendar"</string>
+    <string name="skeleton_widget_picker_calendar_title" msgid="6297352857318942091">"ဇန်နဝါရီ"</string>
+    <string name="skeleton_widget_picker_drive" msgid="722962931985040416">"Drive"</string>
     <string name="screen_saver_title" msgid="4178511806237734356">"စခရင်နားချိန်ပုံ"</string>
-    <string name="keyguard_slot_name_bottom_start" msgid="8747677880200629719">"ဘယ်ဖြတ်လမ်းလင့်ခ်"</string>
-    <string name="keyguard_slot_name_bottom_end" msgid="2525487375680217083">"ညာဖြတ်လမ်းလင့်ခ်"</string>
+    <string name="keyguard_slot_name_bottom_start" msgid="8747677880200629719">"ဘယ်ဖြတ်လမ်း"</string>
+    <string name="keyguard_slot_name_bottom_end" msgid="2525487375680217083">"ညာဖြတ်လမ်း"</string>
     <string name="keyguard_affordance_none" msgid="1751643933430782312">"မရှိ"</string>
     <string name="keyguard_affordance_enablement_dialog_headline" msgid="365379085932610314">"ဖြတ်လမ်းလင့်ခ် ထည့်၍မရပါ"</string>
     <string name="keyguard_affordance_enablement_dialog_action_template" msgid="8117011931337357438">"<xliff:g id="APPNAME">%1$s</xliff:g> ဖွင့်ရန်"</string>
     <string name="keyguard_affordance_enablement_dialog_message" msgid="6136286758939253570">"<xliff:g id="APPNAME">%1$s</xliff:g> အက်ပ်ကို ဖြတ်လမ်းလင့်ခ်အဖြစ် ထည့်ရန် အောက်ပါတို့နှင့်ကိုက်ညီရမည်"</string>
     <string name="keyguard_affordance_enablement_dialog_dismiss_button" msgid="629754625264422508">"ပြီးပြီ"</string>
-    <string name="keyguard_quick_affordance_title" msgid="4242813186995735584">"ဖြတ်လမ်း"</string>
-    <string name="keyguard_quick_affordance_section_title" msgid="2806304242671717309">"ဖြတ်လမ်းလင့်ခ်"</string>
+    <string name="keyguard_quick_affordance_title" msgid="4242813186995735584">"ဖြတ်လမ်းများ"</string>
+    <string name="keyguard_quick_affordance_section_title" msgid="2806304242671717309">"ဖြတ်လမ်းများ"</string>
     <string name="color_contrast_section_title" msgid="7194809124718896091">"အရောင်ခြားနားမှု"</string>
     <string name="color_contrast_default_title" msgid="7954235103549276978">"မူရင်း"</string>
     <string name="color_contrast_medium_title" msgid="8071574793250090215">"အသင့်အတင့်"</string>
     <string name="color_contrast_high_title" msgid="5554685752479470200">"မြင့်"</string>
     <string name="keyguard_quick_affordance_two_selected_template" msgid="1757099194522296363">"<xliff:g id="FIRST">%1$s</xliff:g>၊ <xliff:g id="SECOND">%2$s</xliff:g>"</string>
     <string name="keyguard_quick_affordance_none_selected" msgid="8494127020144112003">"မရှိ"</string>
+    <string name="keyguard_quick_affordance_delete_dialog_confirm_button" msgid="1134693818850874838">"ဖျက်ရန်"</string>
+    <string name="content_description_quick_affordance_delete_confirm_button" msgid="247672700437729529">"ဖျက်ရန်"</string>
     <string name="show_notifications_on_lock_screen" msgid="4157744243084646720">"အကြောင်းကြားချက်များကို လော့ခ်မျက်နှာပြင်တွင် ပြပါ"</string>
     <string name="lock_screen_notifications_section_title" msgid="906673283764252102">"လော့ခ်ချချိန် အကြောင်းကြားချက်"</string>
     <string name="lock_screen_notifications_section_description" msgid="3321937285144466046">"အကြောင်းကြားချက်များ မြင်ရပုံနှင့် ပြမည့်အရာများကို စီမံနိုင်သည်"</string>
@@ -175,10 +218,15 @@
     <string name="content_description_neutral_color_option" msgid="3385443834001275301">"မူလ မနုမရင့် အပြင်အဆင်"</string>
     <string name="content_description_vibrant_color_option" msgid="2230249305878632821">"မူလ စိုလွင်သော အပြင်အဆင်"</string>
     <string name="content_description_expressive_color_option" msgid="6081295313456341282">"မူလ ခံစားမှုပြ အပြင်အဆင်"</string>
+    <string name="content_description_freeform_color_option" msgid="4093271514429738511">"သင့်စိတ်ကြိုက်အရောင်"</string>
+    <string name="content_description_primary_wallpaper_color" msgid="6846679699315876872">"မူလ နောက်ခံအရောင်"</string>
+    <string name="content_description_secondary_wallpaper_color" msgid="4781112721064652911">"ဒုတိယ နောက်ခံအရောင်"</string>
+    <string name="content_description_tertiary_wallpaper_color" msgid="1101154354164415633">"တတိယ နောက်ခံအရောင်"</string>
+    <string name="content_description_quaternary_wallpaper_color" msgid="3249706478251182296">"စတုတ္ထ နောက်ခံအရောင်"</string>
     <string name="color_variant_option_label_neutral" msgid="4412085293640372330">"ပုံမှန်"</string>
     <string name="color_variant_option_label_soft" msgid="5073290767548293847">"နူးညံ့"</string>
     <string name="color_variant_option_label_bright" msgid="3764688816491282376">"လင်း"</string>
-    <string name="color_variant_option_label_bold" msgid="7239402636388565778">"စာလုံးထူ"</string>
+    <string name="color_variant_option_label_bold" msgid="7239402636388565778">"ထင်ရှား"</string>
     <string name="color_variant_editor_apply" msgid="6735218825751029812">"အပြင်အဆင်ပုံစံ ပြောင်းလဲမှုကို သုံးရန်"</string>
     <string name="color_variant_editor_revert" msgid="1786509144393262567">"အပြင်အဆင်ပုံစံ ပြောင်းလဲမှုကို နောက်ပြန်ရန်"</string>
     <string name="color_freeform_editor_description" msgid="1019960558215074662">"အရောင်ရွေးရန်"</string>
@@ -187,7 +235,9 @@
     <string name="scroll_forward_and_select" msgid="6156132388656395769">"အခြားနာရီဒိုင်ခွက်ရွေးရန် ဘယ်ဘက်သို့ ပွတ်ဆွဲပါ"</string>
     <string name="scroll_backward_and_select" msgid="5472202348434803757">"အခြားနာရီဒိုင်ခွက်ရွေးရန် ညာဘက်သို့ ပွတ်ဆွဲပါ"</string>
     <string name="custom_clocks_label" msgid="8168419717593569347">"စိတ်ကြိုက် နာရီဒိုင်ခွက်များ"</string>
+    <string name="custom_clocks_new_badge" msgid="348511244904094222">"အသစ်"</string>
     <string name="clock_face_width" msgid="5818129719338363570">"နာရီမျက်နှာပြင်အကျယ်"</string>
     <string name="enabled_slider_state_description_template" msgid="110185389957126478">"%1$d၊ %2$d မှ %3$d အထိ အပိုင်းအခြား"</string>
     <string name="disabled_slider_state_description_template" msgid="660230299054431711">"ပိတ်ထားသည်၊ %1$d၊ %2$d မှ %3$d အထိ အပိုင်းအခြား"</string>
+    <string name="preset_clock_selection_template" msgid="3291201448248534856">"ကြိုတင်စီစဉ်သတ်မှတ်ထားသော နာရီ %1$d၊ နာရီတည်းဖြတ်စနစ်ဖြင့် ဖွင့်ရန် ရွေးပါ"</string>
 </resources>

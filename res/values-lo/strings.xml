@@ -20,6 +20,8 @@
     <string name="app_name" msgid="1647136562008520313">"ຮູບພື້ນຫຼັງ ແລະ ຮູບແບບ"</string>
     <string name="theme_title" msgid="2144932106319405101">"ຮູບແບບ"</string>
     <string name="clock_title" msgid="2126046720254613991">"ໂມງ"</string>
+    <string name="customization_feature_new_label" msgid="6877387451947645716">"ໃໝ່"</string>
+    <string name="classic_clock_title" msgid="8269505353897926791">"ໂມງຄລາດສິກ"</string>
     <string name="clock_description" msgid="3563839327378948">"ເລືອກໂມງກຳນົດເອງ"</string>
     <string name="clock_picker_entry_content_description" msgid="8377139273468595734">"ປ່ຽນໂມງກຳນົດເອງ"</string>
     <string name="select_clock_action_description" msgid="5025888763471843648">"ຕົວເລືອກໜ້າປັດໂມງ <xliff:g id="ID_1">%1$s</xliff:g>"</string>
@@ -54,6 +56,7 @@
     <string name="clock_style_update_toast" msgid="6933583129162805444">"ຮູບແບບຖືກປ່ຽນເປັນ <xliff:g id="ID_1">%1$s</xliff:g>. ແຕະອີກຄັ້ງເພື່ອຍົກເລີກ."</string>
     <string name="clock_style_round" msgid="261319982647730366">"ມົນ"</string>
     <string name="clock_style_sharp" msgid="453991773733285628">"ແຫຼມຄົມ"</string>
+    <string name="custom_clocks_title" msgid="7059132790140697075">"ໂມງແບບກຳນົດເອງ"</string>
     <string name="grid_title" msgid="1688173478777254123">"ຕາຕະລາງແອັບ"</string>
     <string name="shape_and_grid_title" msgid="9092477491363761054">"ຮູບຮ່າງ ແລະ ໂຄງຮ່າງແອັບ"</string>
     <string name="grid_layout" msgid="370175667652663686">"ໂຄງຮ່າງ"</string>
@@ -68,6 +71,7 @@
     <string name="app_names" msgid="708691253698583169">"ຊື່"</string>
     <string name="show_app_names" msgid="522703901790555973">"ສະແດງຊື່ແອັບ"</string>
     <string name="app_icons_style" msgid="993356162262531521">"ຮູບແບບ"</string>
+    <string name="custom_icons_title" msgid="4854015211478536196">"ໄອຄອນທີ່ກຳນົດເອງ"</string>
     <string name="apply_theme_btn" msgid="6293081192321303991">"ນຳໃຊ້"</string>
     <string name="edit_custom_theme_lbl" msgid="5211377705710775224">"ແຕະເພື່ອແກ້ໄຂ"</string>
     <string name="keep_my_wallpaper" msgid="8012385376769568517">"ໃຊ້ຮູບພື້ນຫຼັງປັດຈຸບັນ"</string>
@@ -141,14 +145,51 @@
     <string name="wallpaper_color_title" msgid="5687965239180986458">"ສີຮູບພື້ນຫຼັງ"</string>
     <string name="preset_color_tab" msgid="3133391839341329314">"ສີພື້ນຖານ"</string>
     <string name="preset_color_tab_2" msgid="1444107326712562538">"ສີອື່ນໆ"</string>
+    <string name="preset_color_tab_2_desktop" msgid="7154525120740454700">"ອື່ນໆ"</string>
     <string name="preset_color_subheader" msgid="8230588536141279371">"ເລືອກສີໃດກໍໄດ້ໃຫ້ກັບໄອຄອນ, ໂມງ ແລະ ສິ່ງອື່ນໆຂອງທ່ານ"</string>
     <string name="color_changed" msgid="7029571720331641235">"ປ່ຽນສີແລ້ວ"</string>
     <string name="adaptive_color_title" msgid="1336508599235896205">"ໄດນາມິກ"</string>
     <string name="freeform_color_title" msgid="7237399756373189892">"ສີຂອງທ່ານ"</string>
+    <string name="freeform_color_title_desktop" msgid="7024330018915389359">"ກຳນົດເອງ"</string>
     <string name="wallpaper_color_title_2" msgid="5292059876778066808">"ສີຮູບພື້ນຫຼັງຂອງທ່ານ"</string>
+    <string name="wallpaper_color_title_2_desktop" msgid="6943827919181495825">"ຮູບພື້ນຫຼັງ"</string>
     <string name="cmf_color_title" msgid="3224736567184119951">"ສີຮາດແວ"</string>
+    <string name="cmf_color_title_desktop" msgid="1089687868478363300">"ຮາດແວ"</string>
     <string name="color_picker_title" msgid="6666830057938082864">"ສີຂອງລະບົບ"</string>
+    <string name="selected_state_description" msgid="3217357686885201307">"ເລືອກແລ້ວ"</string>
+    <string name="freeform_color_picker_button" msgid="6106162554762380742">"ເຂົ້າສູ່ຕົວເລືອກສີແບບອິດສະຫຼະ"</string>
+    <string name="variant_color_picker_button" msgid="8072431429770422477">"ເຂົ້າສູ່ຕົວເລືອກຮູບແບບ"</string>
+    <string name="freeform_color_picker_hue_slider" msgid="1139420265446030583">"ໂທນສີ: <xliff:g id="ID_1">%1$s</xliff:g>, <xliff:g id="ID_2">%2$s</xliff:g>"</string>
+  <string-array name="freeform_color_picker_hue_names">
+    <item msgid="5835042871503147497">"ດອກກຸຫຼາບ"</item>
+    <item msgid="6895631739042914334">"ແດງ"</item>
+    <item msgid="8585651661434923173">"ສົ້ມ"</item>
+    <item msgid="7291781570752099630">"ເຫຼືອງ"</item>
+    <item msgid="4269877837617490524">"ຂຽວອົມເຫຼືອງ"</item>
+    <item msgid="4054762235264405649">"ຂຽວ"</item>
+    <item msgid="5132930899182447486">"ຂຽວຫົວເປັດ"</item>
+    <item msgid="645249800469006777">"ຟ້າອົມຂຽວ"</item>
+    <item msgid="4194126576052273514">"ຟ້າ"</item>
+    <item msgid="8563395695179781885">"ຟ້າຄາມ"</item>
+    <item msgid="2686907042943006210">"ມ່ວງ"</item>
+    <item msgid="3570101987158965327">"ບົວ"</item>
+  </string-array>
+    <string name="anim_playing" msgid="6661969309306613212">"ກຳລັງຫຼິ້ນ"</string>
+    <string name="anim_paused" msgid="487123960668916332">"ຢຸດຊົ່ວຄາວ"</string>
+    <string name="play_preview_anim" msgid="6743277541547799195">"ຫຼິ້ນຕົວຢ່າງ"</string>
+    <string name="pause_preview_anim" msgid="1344832462059850579">"ຢຸດຕົວຢ່າງໄວ້ຊົ່ວຄາວ"</string>
+    <string name="color_picker_preview_anim_toast" msgid="1738298801721258322">"ຕົວຢ່າງກຳລັງ <xliff:g id="ID_1">%1$s</xliff:g>. ແຕະອີກຄັ້ງເພື່ອສະຫຼັບ."</string>
     <string name="system_colors_title" msgid="8011422955674152731">"ສີ"</string>
+    <string name="color_picker_skeleton_shade_home" msgid="3531901939391891480">"HomeStudio"</string>
+    <string name="color_picker_skeleton_shade_wifi" msgid="2182223597985863402">"Wi-Fi"</string>
+    <string name="color_picker_skeleton_shade_notification" msgid="2075486426589419770">"ສະຫຼຸບພຣີເຊັນເທເຊິນ"</string>
+    <string name="skeleton_widget_picker_title" msgid="5013511124876366417">"ວິດເຈັດ"</string>
+    <string name="skeleton_widget_picker_featured_title" msgid="1664931780631777047">"ແນະນຳ"</string>
+    <string name="skeleton_widget_picker_featured_subtitle" msgid="7012273906348224625">"ວິດເຈັດ 4 ລາຍການ"</string>
+    <string name="skeleton_widget_picker_contacts" msgid="1780582269645729016">"ລາຍຊື່ຜູ້ຕິດຕໍ່"</string>
+    <string name="skeleton_widget_picker_calendar" msgid="8710041420207821715">"ປະຕິທິນ"</string>
+    <string name="skeleton_widget_picker_calendar_title" msgid="6297352857318942091">"ມັງກອນ"</string>
+    <string name="skeleton_widget_picker_drive" msgid="722962931985040416">"Drive"</string>
     <string name="screen_saver_title" msgid="4178511806237734356">"ພາບພັກໜ້າຈໍ"</string>
     <string name="keyguard_slot_name_bottom_start" msgid="8747677880200629719">"ທາງລັດຊ້າຍ"</string>
     <string name="keyguard_slot_name_bottom_end" msgid="2525487375680217083">"ທາງລັດຂວາ"</string>
@@ -165,6 +206,8 @@
     <string name="color_contrast_high_title" msgid="5554685752479470200">"ສູງ"</string>
     <string name="keyguard_quick_affordance_two_selected_template" msgid="1757099194522296363">"<xliff:g id="FIRST">%1$s</xliff:g>, <xliff:g id="SECOND">%2$s</xliff:g>"</string>
     <string name="keyguard_quick_affordance_none_selected" msgid="8494127020144112003">"ບໍ່ມີ"</string>
+    <string name="keyguard_quick_affordance_delete_dialog_confirm_button" msgid="1134693818850874838">"ລຶບ"</string>
+    <string name="content_description_quick_affordance_delete_confirm_button" msgid="247672700437729529">"ລຶບ"</string>
     <string name="show_notifications_on_lock_screen" msgid="4157744243084646720">"ສະແດງການແຈ້ງເຕືອນຢູ່ໜ້າຈໍລັອກ"</string>
     <string name="lock_screen_notifications_section_title" msgid="906673283764252102">"ການແຈ້ງເຕືອນຢູ່ໜ້າຈໍລັອກ"</string>
     <string name="lock_screen_notifications_section_description" msgid="3321937285144466046">"ຈັດການລັກສະນະທີ່ການແຈ້ງເຕືອນຈະປາກົດ ແລະ ສິ່ງທີ່ຄວນສະແດງ"</string>
@@ -175,6 +218,11 @@
     <string name="content_description_neutral_color_option" msgid="3385443834001275301">"ຮູບແບບສີສັນຫຼັກແບບໃຊ້ສີໂທນກາງ"</string>
     <string name="content_description_vibrant_color_option" msgid="2230249305878632821">"ຮູບແບບສີສັນຫຼັກແບບສີສັນສົດໃສ"</string>
     <string name="content_description_expressive_color_option" msgid="6081295313456341282">"ຮູບແບບສີສັນຫຼັກແບບຊັດເຈນ"</string>
+    <string name="content_description_freeform_color_option" msgid="4093271514429738511">"ສີແບບກຳນົດເອງຂອງທ່ານ"</string>
+    <string name="content_description_primary_wallpaper_color" msgid="6846679699315876872">"ສີຮູບພື້ນຫຼັງຫຼັກ"</string>
+    <string name="content_description_secondary_wallpaper_color" msgid="4781112721064652911">"ສີຮູບພື້ນຫຼັງຮອງ"</string>
+    <string name="content_description_tertiary_wallpaper_color" msgid="1101154354164415633">"ສີຮູບພື້ນຫຼັງລຳດັບທີ 3"</string>
+    <string name="content_description_quaternary_wallpaper_color" msgid="3249706478251182296">"ສີຮູບພື້ນຫຼັງລຳດັບທີ 4"</string>
     <string name="color_variant_option_label_neutral" msgid="4412085293640372330">"ກາງໆ"</string>
     <string name="color_variant_option_label_soft" msgid="5073290767548293847">"ນຸ້ມນວນ"</string>
     <string name="color_variant_option_label_bright" msgid="3764688816491282376">"ສົດໃສ"</string>
@@ -187,7 +235,9 @@
     <string name="scroll_forward_and_select" msgid="6156132388656395769">"ປັດຊ້າຍເພື່ອເລືອກໜ້າປັດໂມງແບບຕ່າງໆ"</string>
     <string name="scroll_backward_and_select" msgid="5472202348434803757">"ປັດຂວາເພື່ອເລືອກໜ້າປັດໂມງແບບຕ່າງໆ"</string>
     <string name="custom_clocks_label" msgid="8168419717593569347">"ໜ້າປັດໂມງແບບກຳນົດເອງ"</string>
+    <string name="custom_clocks_new_badge" msgid="348511244904094222">"ໃໝ່"</string>
     <string name="clock_face_width" msgid="5818129719338363570">"ຄວາມກວ້າງຂອງໜ້າປັດໂມງ"</string>
     <string name="enabled_slider_state_description_template" msgid="110185389957126478">"%1$d, ໄລຍະຕັ້ງແຕ່ %2$d ຫາ %3$d"</string>
     <string name="disabled_slider_state_description_template" msgid="660230299054431711">"ປິດການນຳໃຊ້ແລ້ວ, %1$d, ໄລຍະຕັ້ງແຕ່ %2$d ຫາ %3$d"</string>
+    <string name="preset_clock_selection_template" msgid="3291201448248534856">"ໂມງທີ່ຕັ້ງຄ່າໄວ້ລ່ວງໜ້າ %1$d, ເລືອກເພື່ອເປີດດ້ວຍຕົວແກ້ໄຂໂມງ"</string>
 </resources>

@@ -22,8 +22,9 @@ import android.app.WallpaperColors
 import android.app.WallpaperManager
 import android.content.Context
 import android.content.pm.PackageManager
-import android.content.theming.IThemeSettingsCallback
+import android.content.theming.FieldColorSource
 import android.content.theming.ThemeSettings
+import android.content.theming.ThemeSettingsBuilder
 import android.content.theming.ThemeStyle
 import android.graphics.Color
 import android.os.Handler
@@ -41,14 +42,12 @@ import com.android.customization.model.color.ColorProviderUtil.hueToColorOption
 import com.android.customization.module.CustomizationPreferences
 import com.android.customization.picker.color.shared.model.ColorType
 import com.android.systemui.monet.ColorScheme
-import com.android.themepicker.R
 import com.android.wallpaper.config.BaseFlags
 import com.android.wallpaper.model.Screen
 import com.android.wallpaper.module.WallpaperPreferences
 import com.android.wallpaper.picker.customization.data.content.WallpaperClient
 import com.android.wallpaper.picker.di.modules.BackgroundDispatcher
 import dagger.hilt.android.qualifiers.ApplicationContext
-import java.time.Instant
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
@@ -78,19 +77,18 @@ constructor(
     private val wallpaperPreferences: WallpaperPreferences,
     client: WallpaperClient,
     private val baseFlags: BaseFlags,
+    colorProvider: ColorProvider,
 ) : ColorPickerRepository {
-
+    private val isColorPickerUpdateEnabled = baseFlags.isColorPickerUpdateEnabled()
     // ThemeManager is only non-null when theme service flag is enabled
-    private val shouldUseThemeService =
-        baseFlags.isColorPickerUpdateEnabled() &&
+    override val isUsingThemeService =
+        isColorPickerUpdateEnabled &&
             themeManager != null &&
             appContext.checkSelfPermission(permission.UPDATE_THEME_SETTINGS) ==
                 PackageManager.PERMISSION_GRANTED
-    private val colorProvider =
-        ColorProvider(appContext, appContext.getString(R.string.themes_stub_package))
 
     init {
-        if (shouldUseThemeService) {
+        if (isUsingThemeService) {
             Log.d(TAG, "Using theme service")
         }
     }
@@ -123,22 +121,20 @@ constructor(
             .map { (_, colors) -> colors }
 
     private val _colorOptions: Flow<List<Pair<ColorType, List<ColorOption>>>> =
-        if (shouldUseThemeService) {
+        if (isUsingThemeService) {
             homeWallpaperColors
                 .map { homeColors ->
                     val optionMap =
                         colorProvider.fetchThemeServiceCompatibleOptions(homeColors).groupBy {
                             option ->
-                            when (option.source) {
-                                ColorProviderUtil.COLOR_SOURCE_HOME -> ColorType.WALLPAPER_COLOR
-                                else -> ColorType.PRESET_COLOR
-                            }
+                            (option as ColorOptionImpl).type
                         }
-                    listOf(
-                        ColorType.WALLPAPER_COLOR to
-                            (optionMap[ColorType.WALLPAPER_COLOR] ?: emptyList()),
-                        ColorType.PRESET_COLOR to (optionMap[ColorType.PRESET_COLOR] ?: emptyList()),
-                    )
+                    val order = ColorType.entries.toList()
+                    buildList {
+                        for (type in order) {
+                            optionMap[type]?.let { add(type to it) }
+                        }
+                    }
                 }
                 // Fetching from color provider is time consuming. Start collecting Lazily to make
                 // sure color options are pre-populated and not re-fetched each time when entering
@@ -155,11 +151,15 @@ constructor(
                                         mutableListOf()
                                     val presetColorOptions: MutableList<ColorOption> =
                                         mutableListOf()
+                                    val hardwareColorOptions: MutableList<ColorOption> =
+                                        mutableListOf()
                                     options?.forEach { option ->
                                         when (val colorType = (option as ColorOptionImpl).type) {
                                             ColorType.WALLPAPER_COLOR ->
                                                 wallpaperColorOptions.add(option)
                                             ColorType.PRESET_COLOR -> presetColorOptions.add(option)
+                                            ColorType.HARDWARE_COLOR ->
+                                                hardwareColorOptions.add(option)
                                             else ->
                                                 Log.e(
                                                     TAG,
@@ -169,10 +169,34 @@ constructor(
                                     }
                                     continuation.resumeWith(
                                         Result.success(
-                                            listOf(
-                                                ColorType.WALLPAPER_COLOR to wallpaperColorOptions,
-                                                ColorType.PRESET_COLOR to presetColorOptions,
-                                            )
+                                            if (isColorPickerUpdateEnabled) {
+                                                buildList {
+                                                    if (wallpaperColorOptions.isNotEmpty()) {
+                                                        add(
+                                                            ColorType.WALLPAPER_COLOR to
+                                                                wallpaperColorOptions
+                                                        )
+                                                    }
+                                                    if (hardwareColorOptions.isNotEmpty()) {
+                                                        add(
+                                                            ColorType.HARDWARE_COLOR to
+                                                                hardwareColorOptions
+                                                        )
+                                                    }
+                                                    if (presetColorOptions.isNotEmpty()) {
+                                                        add(
+                                                            ColorType.PRESET_COLOR to
+                                                                presetColorOptions
+                                                        )
+                                                    }
+                                                }
+                                            } else {
+                                                listOf(
+                                                    ColorType.WALLPAPER_COLOR to
+                                                        wallpaperColorOptions,
+                                                    ColorType.PRESET_COLOR to presetColorOptions,
+                                                )
+                                            }
                                         )
                                     )
                                 }
@@ -198,13 +222,22 @@ constructor(
     override val freeformColorHue = _freeformColorHue.asStateFlow()
 
     override val colorOptions: Flow<List<Pair<ColorType, List<ColorOption>>>> =
-        if (baseFlags.isColorPickerComposeEnabled()) {
+        if (baseFlags.isColorPickerUpdateEnabled()) {
             combine(_colorOptions, _freeformColorHue) { options, hue ->
                 hue?.let {
                     options.toMutableList().apply {
                         add(
                             index = 0,
-                            element = ColorType.FREEFORM_COLOR to listOf(hueToColorOption(hue)),
+                            element =
+                                ColorType.FREEFORM_COLOR to
+                                    listOf(
+                                        hueToColorOption(
+                                            context = appContext,
+                                            hue = hue,
+                                            isUsingThemeService = isUsingThemeService,
+                                            isColorPickerUpdateEnabled = isColorPickerUpdateEnabled,
+                                        )
+                                    ),
                         )
                     }
                 } ?: options
@@ -226,29 +259,27 @@ constructor(
     private val selectedThemeSettings =
         callbackFlow {
                 trySend(themeManager?.themeSettingsOrDefault)
-                val callback =
-                    object : IThemeSettingsCallback.Stub() {
-                        override fun onSettingsChanged(
-                            oldSettings: ThemeSettings?,
-                            newSettings: ThemeSettings?,
-                        ) {
-                            newSettings?.let { trySend(it) }
-                        }
-                    }
-                themeManager?.registerThemeSettingsCallback(callback)
-                awaitClose { themeManager?.unregisterThemeSettingsCallback(callback) }
+                val listener = ThemeManager.OnThemeSettingsChangedListener { _, newSettings ->
+                    trySend(newSettings)
+                }
+                themeManager?.addOnThemeSettingsChangedListener(appContext.mainExecutor, listener)
+                awaitClose { themeManager?.removeOnThemeSettingsChangedListener(listener) }
             }
             .shareIn(scope = scope, started = SharingStarted.WhileSubscribed(), replay = 1)
 
     override val selectedColorOption =
-        if (shouldUseThemeService) {
+        if (isUsingThemeService) {
                 selectedThemeSettings.map { themeSettings ->
                     themeSettings?.let {
                         ColorOptionImpl.buildSimplifiedSeedOption(
                             title = null,
-                            source = it.colorSource(),
-                            seedColor = it.seedColors().first().toArgb(),
+                            source =
+                                if (it.isWallpaperSeed) FieldColorSource.VALUE_HOME_WALLPAPER
+                                else FieldColorSource.VALUE_PRESET,
+                            seedColors = it.seedColors().map { it.toArgb() },
                             defaultStyle = it.themeStyle(),
+                            // ColorType does not matter here since it's not used for comparison
+                            type = ColorType.WALLPAPER_COLOR,
                         )
                     }
                 }
@@ -271,14 +302,8 @@ constructor(
     private fun getSettingsColorOption(): ColorOption {
         val overlays: Map<String, String> = colorManager.currentOverlays
         val style: Int =
-            colorManager.currentStyle?.let {
-                try {
-                    ThemeStyle.valueOf(it)
-                } catch (e: IllegalArgumentException) {
-                    Log.e(TAG, "Failed to parse settings style", e)
-                    ThemeStyle.TONAL_SPOT
-                }
-            } ?: ThemeStyle.TONAL_SPOT
+            colorManager.currentStyle?.let { ColorProviderUtil.getThemeStyleSafely(it) }
+                ?: ThemeStyle.TONAL_SPOT
         val source: String? = colorManager.currentColorSource
         val builder = ColorOptionImpl.Builder()
         builder.source = source
@@ -294,7 +319,7 @@ constructor(
                 } else {
                     seedColorStr.toColorInt()
                 }
-            builder.seedColor = seedColorInt
+            builder.seedColors = listOf(seedColorInt)
             builder.lightColors =
                 ColorProviderUtil.getColorPreview(
                     ColorScheme(seedColorInt, /* darkTheme= */ false, style),
@@ -327,23 +352,18 @@ constructor(
     }
 
     override val selectedStyle: Flow<Int?> =
-        if (shouldUseThemeService) {
+        if (isUsingThemeService) {
             selectedThemeSettings.map { it?.themeStyle() }
         } else {
             settingsChanged.map {
-                colorManager.currentStyle?.let { ThemeStyle.valueOf(it) } ?: ThemeStyle.TONAL_SPOT
+                colorManager.currentStyle?.let { ColorProviderUtil.getThemeStyleSafely(it) }
+                    ?: ThemeStyle.TONAL_SPOT
             }
         }
 
     override suspend fun apply(colorOption: ColorOption): Boolean {
-        if (shouldUseThemeService) {
-            val settings =
-                ThemeSettings.Builder()
-                    .setSeedColors(Color.valueOf(colorOption.seedColor))
-                    .setThemeStyle(colorOption.style)
-                    .setColorSource(colorOption.source)
-                    .setAppliedTimestamp(Instant.now())
-                    .build()
+        if (isUsingThemeService) {
+            val settings = buildThemeSettings(colorOption)
             Log.d(TAG, "Applying theme using theme service: $settings")
             val success = themeManager!!.updateThemeSettings(settings)
             if (!success) {
@@ -374,18 +394,20 @@ constructor(
         val colorOptionForApply =
             if (style == colorOption.style) {
                 colorOption
-            } else if (shouldUseThemeService) {
+            } else if (isUsingThemeService) {
+                colorOption as ColorOptionImpl
                 ColorOptionImpl.buildSimplifiedSeedOption(
                     title = colorOption.title,
                     source = colorOption.source,
-                    seedColor = colorOption.seedColor,
+                    seedColors = colorOption.seedColors,
                     defaultStyle = style,
+                    type = colorOption.type,
                 )
             } else {
                 if (colorOption.source == ColorProviderUtil.COLOR_SOURCE_PRESET) {
                     ColorProviderUtil.buildPreset(
                         title = colorOption.title,
-                        color = colorOption.seedColor,
+                        colors = colorOption.seedColors,
                         index = colorOption.index,
                         style = style,
                         isColorPickerUpdateEnabled = baseFlags.isColorPickerUpdateEnabled(),
@@ -393,7 +415,7 @@ constructor(
                 } else {
                     ColorProviderUtil.buildBundle(
                         context = appContext,
-                        colorInt = colorOption.seedColor,
+                        colors = colorOption.seedColors,
                         index = colorOption.index,
                         style = style,
                         isDefault = colorOption.isDefault,
@@ -405,9 +427,46 @@ constructor(
         return apply(colorOptionForApply)
     }
 
+    override fun updateFreeformColor(hue: Float) {
+        _freeformColorHue.value = hue
+    }
+
+    override fun resetFreeformColor() {
+        _freeformColorHue.value =
+            (wallpaperPreferences as CustomizationPreferences).getFreeformColorHue()
+    }
+
     override fun saveFreeformColor(hue: Float) {
         (wallpaperPreferences as CustomizationPreferences).setFreeformColorHue(hue)
-        _freeformColorHue.value = hue
+    }
+
+    private fun buildThemeSettings(colorOption: ColorOption): ThemeSettings {
+        val isFromWallpaper = colorOption.source == FieldColorSource.VALUE_HOME_WALLPAPER
+        val seeds = colorOption.seedColors.map { Color.valueOf(it) }
+        val styleSelector = ThemeSettings.builder()
+
+        val step =
+            when (colorOption.style) {
+                ThemeStyle.SPRITZ -> styleSelector.spritz()
+                ThemeStyle.TONAL_SPOT -> styleSelector.tonalSpot()
+                ThemeStyle.VIBRANT -> styleSelector.vibrant()
+                ThemeStyle.EXPRESSIVE -> styleSelector.expressive()
+                ThemeStyle.RAINBOW -> styleSelector.rainbow()
+                ThemeStyle.FRUIT_SALAD -> styleSelector.fruitSalad()
+                ThemeStyle.MONOCHROMATIC -> styleSelector.monochromatic()
+                ThemeStyle.CMF -> styleSelector.cmf()
+                else -> styleSelector.tonalSpot()
+            }
+
+        return when (step) {
+            is ThemeSettingsBuilder.SeedConfiguration ->
+                if (isFromWallpaper) step.buildFromWallpaper(seeds[0])
+                else step.buildPreset(seeds[0])
+            is ThemeSettingsBuilder.DualSeedConfiguration ->
+                if (isFromWallpaper) step.buildFromWallpaper(seeds[0], seeds[1])
+                else step.buildPreset(seeds[0], seeds[1])
+            else -> throw IllegalStateException("Unknown builder step type: ${step.javaClass}")
+        }
     }
 
     companion object {

@@ -27,6 +27,8 @@ import kotlinx.coroutines.flow.StateFlow
  * system color.
  */
 interface ColorPickerRepository {
+    /** Whether the repository is using theme service */
+    val isUsingThemeService: Boolean
     /** List of wallpaper and preset color options on the device, categorized by Color Type */
     val colorOptions: Flow<List<Pair<ColorType, List<ColorOption>>>>
 
@@ -47,5 +49,12 @@ interface ColorPickerRepository {
     /** Selects a color option and style and returns whether the operation was successful */
     suspend fun apply(colorOption: ColorOption, @ThemeStyle.Type style: Int): Boolean
 
+    /** Updates freeform color without saving it */
+    fun updateFreeformColor(hue: Float)
+
+    /** Resets freeform color to the previous saved freeform color */
+    fun resetFreeformColor()
+
+    /** Saves freeform color to persist in color picker across app launches */
     fun saveFreeformColor(hue: Float)
 }

@@ -19,6 +19,7 @@ package com.android.customization.model.color
 import android.content.Context
 import android.content.res.ColorStateList
 import android.content.theming.ThemeStyle
+import android.util.Log
 import androidx.annotation.ColorInt
 import androidx.annotation.StringDef
 import androidx.core.graphics.ColorUtils.setAlphaComponent
@@ -31,6 +32,9 @@ import com.android.themepicker.R
 import com.google.android.material.color.utilities.Hct
 
 object ColorProviderUtil {
+
+    private const val TAG = "ColorProviderUtil"
+
     private const val ALPHA_MASK = 0xFF
 
     /**
@@ -58,8 +62,12 @@ object ColorProviderUtil {
     @StringDef(COLOR_SOURCE_PRESET, COLOR_SOURCE_HOME, COLOR_SOURCE_LOCK)
     annotation class ColorSource
 
+    const val DEFAULT_FREEFORM_COLOR_STYLE = ThemeStyle.TONAL_SPOT
+    private const val DEFAULT_FREEFORM_COLOR_CHROMA = 100.0
+    private const val DEFAULT_FREEFORM_COLOR_TONE = 70.0
+
     /**
-     * Builds a [ColorOptionImpl] for a wallpaper-based color with a specified color and style. Only
+     * Builds a [ColorOptionImpl] for a wallpaper-based color with specified colors and style. Only
      * use this when Theme Service cannot be used. Otherwise use
      * [ColorOptionImpl.buildSimplifiedSeedOption].
      *
@@ -75,19 +83,19 @@ object ColorProviderUtil {
      */
     fun buildBundle(
         context: Context,
-        colorInt: Int,
+        colors: List<Int>,
         index: Int,
         @ThemeStyle.Type style: Int,
         isDefault: Boolean,
         isColorPickerUpdateEnabled: Boolean,
         isThemeServiceEnabled: Boolean,
     ): ColorOptionImpl {
-        val lightColorScheme = ColorScheme(colorInt, /* darkTheme= */ false, style)
-        val darkColorScheme = ColorScheme(colorInt, /* darkTheme= */ true, style)
+        val lightColorScheme = ColorScheme(colors, /* darkTheme= */ false, style)
+        val darkColorScheme = ColorScheme(colors, /* darkTheme= */ true, style)
         val builder = ColorOptionImpl.Builder()
         builder.source = COLOR_SOURCE_HOME
         builder.style = style
-        builder.seedColor = colorInt
+        builder.seedColors = colors
         builder.lightColors =
             getColorPreview(
                 colorScheme = lightColorScheme,
@@ -106,33 +114,56 @@ object ColorProviderUtil {
         builder.isThemeServiceEnabled = isThemeServiceEnabled
         // Always set system palette color if theme service is enabled
         if (!isDefault || isThemeServiceEnabled) {
-            builder.addOverlayPackage(OVERLAY_CATEGORY_SYSTEM_PALETTE, toColorString(colorInt))
+            builder.addOverlayPackage(OVERLAY_CATEGORY_SYSTEM_PALETTE, toColorString(colors[0]))
         }
         builder.title =
-            when (style) {
-                ThemeStyle.TONAL_SPOT ->
-                    context.getString(R.string.content_description_dynamic_color_option)
-                ThemeStyle.SPRITZ ->
-                    context.getString(R.string.content_description_neutral_color_option)
-                ThemeStyle.VIBRANT ->
-                    context.getString(R.string.content_description_vibrant_color_option)
-                ThemeStyle.EXPRESSIVE ->
-                    context.getString(R.string.content_description_expressive_color_option)
-                else -> context.getString(R.string.content_description_dynamic_color_option)
+            if (isColorPickerUpdateEnabled) {
+                context.getString(getColorSeedTitleResId(index))
+            } else {
+                when (style) {
+                    ThemeStyle.TONAL_SPOT ->
+                        context.getString(R.string.content_description_dynamic_color_option)
+
+                    ThemeStyle.SPRITZ ->
+                        context.getString(R.string.content_description_neutral_color_option)
+
+                    ThemeStyle.VIBRANT ->
+                        context.getString(R.string.content_description_vibrant_color_option)
+
+                    ThemeStyle.EXPRESSIVE ->
+                        context.getString(R.string.content_description_expressive_color_option)
+
+                    else -> context.getString(R.string.content_description_dynamic_color_option)
+                }
             }
-        builder.index = index
+        // Color option index value starts from 1.
+        builder.index = index + 1
         builder.isDefault = isDefault
         builder.type = ColorType.WALLPAPER_COLOR
         return builder.build()
     }
 
     /**
-     * Builds a [ColorOptionImpl] for a preset color with a specified color and style Only use this
+     * Returns the corresponding res ID for the color seed title, based on the index, assuming that
+     * the index starts from 0
+     */
+    fun getColorSeedTitleResId(i: Int): Int {
+        return when (i) {
+            0 -> R.string.content_description_primary_wallpaper_color
+            1 -> R.string.content_description_secondary_wallpaper_color
+            2 -> R.string.content_description_tertiary_wallpaper_color
+            3 -> R.string.content_description_quaternary_wallpaper_color
+            else -> R.string.content_description_primary_wallpaper_color
+        }
+    }
+
+    /**
+     * Builds a [ColorOptionImpl] for a preset color with specified colors and style. Only use this
      * when Theme Service cannot be used. Otherwise use [ColorOptionImpl.buildSimplifiedSeedOption]
      */
     fun buildPreset(
         title: String,
-        color: Int,
+        colors: List<Int>,
         index: Int,
         @ThemeStyle.Type style: Int? = null,
         type: ColorType = ColorType.PRESET_COLOR,
@@ -140,23 +171,27 @@ object ColorProviderUtil {
     ): ColorOptionImpl {
         val builder = ColorOptionImpl.Builder()
         builder.title = title
-        builder.index = index
+        // Color option index value starts from 1.
+        builder.index = index + 1
         builder.source = COLOR_SOURCE_PRESET
         builder.type = type
-        var darkColorScheme = ColorScheme(color, /* darkTheme= */ true)
-        var lightColorScheme = ColorScheme(color, /* darkTheme= */ false)
+        var darkColorScheme = ColorScheme(colors, /* darkTheme= */ true)
+        var lightColorScheme = ColorScheme(colors, /* darkTheme= */ false)
         val lightColor = lightColorScheme.accentColor
         val darkColor = darkColorScheme.accentColor
         var lightColors = intArrayOf(lightColor, lightColor, lightColor, lightColor)
         var darkColors = intArrayOf(darkColor, darkColor, darkColor, darkColor)
-        builder.seedColor = color
-        builder.addOverlayPackage(OVERLAY_CATEGORY_COLOR, toColorString(color))
-        builder.addOverlayPackage(OVERLAY_CATEGORY_SYSTEM_PALETTE, toColorString(color))
+        builder.seedColors = colors
+        builder.addOverlayPackage(OVERLAY_CATEGORY_SYSTEM_PALETTE, toColorString(colors[0]))
+        builder.addOverlayPackage(
+            OVERLAY_CATEGORY_COLOR,
+            toColorString(if (colors.size > 1) colors[1] else colors[0]),
+        )
         if (style != null) {
             builder.style = style
 
-            lightColorScheme = ColorScheme(color, /* darkTheme= */ false, style)
-            darkColorScheme = ColorScheme(color, /* darkTheme= */ true, style)
+            lightColorScheme = ColorScheme(colors, /* darkTheme= */ false, style)
+            darkColorScheme = ColorScheme(colors, /* darkTheme= */ true, style)
 
             lightColors =
                 getColorPreview(
@@ -282,8 +317,8 @@ object ColorProviderUtil {
     fun getDarkOneOrTwoColorPreview(colorScheme: ColorScheme): IntArray {
         val colors =
             when (colorScheme.style) {
-                ThemeStyle.FRUIT_SALAD ->
-                    intArrayOf(colorScheme.accent3.s100, colorScheme.accent1.s200)
+                ThemeStyle.FRUIT_SALAD,
+                ThemeStyle.CMF -> intArrayOf(colorScheme.accent3.s100, colorScheme.accent1.s200)
                 else -> intArrayOf(colorScheme.accent1.s200, colorScheme.accent1.s200)
             }
         return intArrayOf(colors[0], colors[1], colors[0], colors[1])
@@ -296,7 +331,8 @@ object ColorProviderUtil {
     fun getLightOneOrTwoColorPreview(colorScheme: ColorScheme): IntArray {
         val colors =
             when (colorScheme.style) {
-                ThemeStyle.FRUIT_SALAD ->
+                ThemeStyle.FRUIT_SALAD,
+                ThemeStyle.CMF ->
                     intArrayOf(
                         colorScheme.accent3.getAtTone(450f),
                         colorScheme.accent1.getAtTone(550f),
@@ -329,14 +365,72 @@ object ColorProviderUtil {
         }
     }
 
-    fun hueToColorOption(hue: Float): ColorOption {
-        val hct = Hct.from(hue.toDouble(), 100.0, 80.0)
-        return ColorOptionImpl.buildSimplifiedSeedOption(
-            // TODO(b/441279631): string needed for accessibility
-            title = "",
-            source = COLOR_SOURCE_PRESET,
-            seedColor = hct.toInt(),
-            defaultStyle = ThemeStyle.TONAL_SPOT,
+    fun buildPresetColorSeedOption(
+        title: String,
+        colors: List<Int>,
+        @ThemeStyle.Type style: Int,
+        type: ColorType,
+        index: Int,
+        isUsingThemeService: Boolean,
+        isColorPickerUpdateEnabled: Boolean,
+    ): ColorOption {
+        return if (isUsingThemeService) {
+            ColorOptionImpl.buildSimplifiedSeedOption(
+                title = title,
+                source = COLOR_SOURCE_PRESET,
+                seedColors = colors,
+                defaultStyle = style,
+                type = type,
+            )
+        } else {
+            buildPreset(
+                title = title,
+                colors = colors,
+                index = index,
+                style = style,
+                type = type,
+                isColorPickerUpdateEnabled = isColorPickerUpdateEnabled,
+            )
+        }
+    }
+
+    fun hueToColorOption(
+        context: Context,
+        hue: Float,
+        isUsingThemeService: Boolean,
+        isColorPickerUpdateEnabled: Boolean,
+    ): ColorOption {
+        return buildPresetColorSeedOption(
+            title = context.getString(R.string.content_description_freeform_color_option),
+            colors = hueToColorSeeds(hue),
+            index = -1,
+            style = DEFAULT_FREEFORM_COLOR_STYLE,
+            type = ColorType.FREEFORM_COLOR,
+            isUsingThemeService = isUsingThemeService,
+            isColorPickerUpdateEnabled = isColorPickerUpdateEnabled,
         )
+    }
+
+    fun hueToColorSeeds(hue: Float): List<Int> {
+        return listOf(hueToColorInt(hue.toDouble()))
+    }
+
+    @ColorInt
+    fun hueToColorInt(hue: Double): Int {
+        return Hct.from(hue, DEFAULT_FREEFORM_COLOR_CHROMA, DEFAULT_FREEFORM_COLOR_TONE).toInt()
+    }
+
+    fun colorIntToHue(@ColorInt color: Int): Double {
+        return Hct.fromInt(color).hue
+    }
+
+    @ThemeStyle.Type
+    fun getThemeStyleSafely(styleName: String): Int {
+        return try {
+            ThemeStyle.valueOf(styleName)
+        } catch (e: IllegalArgumentException) {
+            Log.e(TAG, "Failed to parse settings style", e)
+            ThemeStyle.TONAL_SPOT
+        }
     }
 }

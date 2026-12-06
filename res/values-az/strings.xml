@@ -20,6 +20,8 @@
     <string name="app_name" msgid="1647136562008520313">"Divar kağızı və üslub"</string>
     <string name="theme_title" msgid="2144932106319405101">"Üslub"</string>
     <string name="clock_title" msgid="2126046720254613991">"Saat"</string>
+    <string name="customization_feature_new_label" msgid="6877387451947645716">"YENİ"</string>
+    <string name="classic_clock_title" msgid="8269505353897926791">"Klassik saat"</string>
     <string name="clock_description" msgid="3563839327378948">"Fərdi saat seç"</string>
     <string name="clock_picker_entry_content_description" msgid="8377139273468595734">"Fərdi saatı dəyişdir"</string>
     <string name="select_clock_action_description" msgid="5025888763471843648">"Siferblat seçimi <xliff:g id="ID_1">%1$s</xliff:g>"</string>
@@ -54,6 +56,7 @@
     <string name="clock_style_update_toast" msgid="6933583129162805444">"Üslub <xliff:g id="ID_1">%1$s</xliff:g> olaraq dəyişdirildi. Geri qaytarmaq üçün yenidən cəhd edin."</string>
     <string name="clock_style_round" msgid="261319982647730366">"yuvarlaq"</string>
     <string name="clock_style_sharp" msgid="453991773733285628">"kəskin"</string>
+    <string name="custom_clocks_title" msgid="7059132790140697075">"Fərdi saatlar"</string>
     <string name="grid_title" msgid="1688173478777254123">"Tətbiq toru"</string>
     <string name="shape_and_grid_title" msgid="9092477491363761054">"Tətbiq forması və düzən"</string>
     <string name="grid_layout" msgid="370175667652663686">"Düzən"</string>
@@ -68,6 +71,7 @@
     <string name="app_names" msgid="708691253698583169">"Adlar"</string>
     <string name="show_app_names" msgid="522703901790555973">"Tətbiq adları göstərilsin"</string>
     <string name="app_icons_style" msgid="993356162262531521">"Üslub"</string>
+    <string name="custom_icons_title" msgid="4854015211478536196">"Fərdi ikonlar"</string>
     <string name="apply_theme_btn" msgid="6293081192321303991">"Tətbiq edin"</string>
     <string name="edit_custom_theme_lbl" msgid="5211377705710775224">"Redaktə etmək üçün klikləyin"</string>
     <string name="keep_my_wallpaper" msgid="8012385376769568517">"Cari divar kağızını saxlayın"</string>
@@ -141,14 +145,51 @@
     <string name="wallpaper_color_title" msgid="5687965239180986458">"Divar kağızı rəngi"</string>
     <string name="preset_color_tab" msgid="3133391839341329314">"Əsas rənglər"</string>
     <string name="preset_color_tab_2" msgid="1444107326712562538">"Digər rənglər"</string>
+    <string name="preset_color_tab_2_desktop" msgid="7154525120740454700">"Digər"</string>
     <string name="preset_color_subheader" msgid="8230588536141279371">"İkona, saat və s. üçün istənilən rəngi seçin"</string>
     <string name="color_changed" msgid="7029571720331641235">"Rəng dəyişdirildi"</string>
     <string name="adaptive_color_title" msgid="1336508599235896205">"Dinamik"</string>
     <string name="freeform_color_title" msgid="7237399756373189892">"Rəngləriniz"</string>
+    <string name="freeform_color_title_desktop" msgid="7024330018915389359">"Fərdi"</string>
     <string name="wallpaper_color_title_2" msgid="5292059876778066808">"Divar kağızının rəngləri"</string>
+    <string name="wallpaper_color_title_2_desktop" msgid="6943827919181495825">"Divar kağızı"</string>
     <string name="cmf_color_title" msgid="3224736567184119951">"Avadanlığın rəngləri"</string>
+    <string name="cmf_color_title_desktop" msgid="1089687868478363300">"Avadanlıq"</string>
     <string name="color_picker_title" msgid="6666830057938082864">"Sistem rəngləri"</string>
+    <string name="selected_state_description" msgid="3217357686885201307">"Seçilib"</string>
+    <string name="freeform_color_picker_button" msgid="6106162554762380742">"Sərbəst formalı palitraya daxil olun"</string>
+    <string name="variant_color_picker_button" msgid="8072431429770422477">"Variant seçicisinə daxil olun"</string>
+    <string name="freeform_color_picker_hue_slider" msgid="1139420265446030583">"Çalar: <xliff:g id="ID_1">%1$s</xliff:g>, <xliff:g id="ID_2">%2$s</xliff:g>"</string>
+  <string-array name="freeform_color_picker_hue_names">
+    <item msgid="5835042871503147497">"Qızılgül qırmızısı"</item>
+    <item msgid="6895631739042914334">"Qırmızı"</item>
+    <item msgid="8585651661434923173">"Narıncı"</item>
+    <item msgid="7291781570752099630">"Sarı"</item>
+    <item msgid="4269877837617490524">"Sarımtıl yaşıl"</item>
+    <item msgid="4054762235264405649">"Yaşıl"</item>
+    <item msgid="5132930899182447486">"Firuzəyi"</item>
+    <item msgid="645249800469006777">"Mavi"</item>
+    <item msgid="4194126576052273514">"Göy"</item>
+    <item msgid="8563395695179781885">"İndiqo"</item>
+    <item msgid="2686907042943006210">"Bənövşəyi"</item>
+    <item msgid="3570101987158965327">"Çəhrayı"</item>
+  </string-array>
+    <string name="anim_playing" msgid="6661969309306613212">"oxudulur"</string>
+    <string name="anim_paused" msgid="487123960668916332">"durdurulub"</string>
+    <string name="play_preview_anim" msgid="6743277541547799195">"önizləməni oxudun"</string>
+    <string name="pause_preview_anim" msgid="1344832462059850579">"önizləməni durdurun"</string>
+    <string name="color_picker_preview_anim_toast" msgid="1738298801721258322">"Önizləmə – <xliff:g id="ID_1">%1$s</xliff:g>. Yenidən toxunaraq dəyişdirin."</string>
     <string name="system_colors_title" msgid="8011422955674152731">"Rənglər"</string>
+    <string name="color_picker_skeleton_shade_home" msgid="3531901939391891480">"HomeStudio"</string>
+    <string name="color_picker_skeleton_shade_wifi" msgid="2182223597985863402">"Wifi"</string>
+    <string name="color_picker_skeleton_shade_notification" msgid="2075486426589419770">"Təqdimatı yekunlaşdırın"</string>
+    <string name="skeleton_widget_picker_title" msgid="5013511124876366417">"Vidcetlər"</string>
+    <string name="skeleton_widget_picker_featured_title" msgid="1664931780631777047">"Seçilmiş"</string>
+    <string name="skeleton_widget_picker_featured_subtitle" msgid="7012273906348224625">"4 vidcet"</string>
+    <string name="skeleton_widget_picker_contacts" msgid="1780582269645729016">"Kontaktlar"</string>
+    <string name="skeleton_widget_picker_calendar" msgid="8710041420207821715">"Təqvim"</string>
+    <string name="skeleton_widget_picker_calendar_title" msgid="6297352857318942091">"Yanvar"</string>
+    <string name="skeleton_widget_picker_drive" msgid="722962931985040416">"Disk"</string>
     <string name="screen_saver_title" msgid="4178511806237734356">"Ekran qoruyucu"</string>
     <string name="keyguard_slot_name_bottom_start" msgid="8747677880200629719">"Sol qısayol"</string>
     <string name="keyguard_slot_name_bottom_end" msgid="2525487375680217083">"Sağ qısayol"</string>
@@ -165,6 +206,8 @@
     <string name="color_contrast_high_title" msgid="5554685752479470200">"Yüksək"</string>
     <string name="keyguard_quick_affordance_two_selected_template" msgid="1757099194522296363">"<xliff:g id="FIRST">%1$s</xliff:g>, <xliff:g id="SECOND">%2$s</xliff:g>"</string>
     <string name="keyguard_quick_affordance_none_selected" msgid="8494127020144112003">"Heç biri"</string>
+    <string name="keyguard_quick_affordance_delete_dialog_confirm_button" msgid="1134693818850874838">"Silin"</string>
+    <string name="content_description_quick_affordance_delete_confirm_button" msgid="247672700437729529">"Silin"</string>
     <string name="show_notifications_on_lock_screen" msgid="4157744243084646720">"Kilid ekranında bildirişləri göstərin"</string>
     <string name="lock_screen_notifications_section_title" msgid="906673283764252102">"Kilid ekranındakı bildirişlər"</string>
     <string name="lock_screen_notifications_section_description" msgid="3321937285144466046">"Bildirişin görünmə formasını, nələrin göstəriləcəyini idarə edin"</string>
@@ -175,6 +218,11 @@
     <string name="content_description_neutral_color_option" msgid="3385443834001275301">"Əsas neytral tema"</string>
     <string name="content_description_vibrant_color_option" msgid="2230249305878632821">"Əsas canlı tema"</string>
     <string name="content_description_expressive_color_option" msgid="6081295313456341282">"Əsas ekspressiv tema"</string>
+    <string name="content_description_freeform_color_option" msgid="4093271514429738511">"Fərdi rənginiz"</string>
+    <string name="content_description_primary_wallpaper_color" msgid="6846679699315876872">"Əsas divar kağızı rəngi"</string>
+    <string name="content_description_secondary_wallpaper_color" msgid="4781112721064652911">"İkinci dərəcəli divar kağızı rəngi"</string>
+    <string name="content_description_tertiary_wallpaper_color" msgid="1101154354164415633">"Üçüncü dərəcəli divar kağızı rəngi"</string>
+    <string name="content_description_quaternary_wallpaper_color" msgid="3249706478251182296">"Dördüncü dərəcəli divar kağızı rəngi"</string>
     <string name="color_variant_option_label_neutral" msgid="4412085293640372330">"Neytral"</string>
     <string name="color_variant_option_label_soft" msgid="5073290767548293847">"Yumşaq"</string>
     <string name="color_variant_option_label_bright" msgid="3764688816491282376">"Parlaq"</string>
@@ -187,7 +235,9 @@
     <string name="scroll_forward_and_select" msgid="6156132388656395769">"Fərqli siferblat seçmək üçün sola sürüşdürün"</string>
     <string name="scroll_backward_and_select" msgid="5472202348434803757">"Fərqli siferblat seçmək üçün sağa sürüşdürün"</string>
     <string name="custom_clocks_label" msgid="8168419717593569347">"Fərdi saatlar"</string>
+    <string name="custom_clocks_new_badge" msgid="348511244904094222">"YENİ"</string>
     <string name="clock_face_width" msgid="5818129719338363570">"Siferblatın eni"</string>
     <string name="enabled_slider_state_description_template" msgid="110185389957126478">"%1$d, %2$d ilə %3$d arasında dəyişir"</string>
     <string name="disabled_slider_state_description_template" msgid="660230299054431711">"deaktiv edilib, %1$d, %2$d ilə %3$d arasında dəyişir"</string>
+    <string name="preset_clock_selection_template" msgid="3291201448248534856">"əvvəlcədən konfiqurasiya edilmiş saat %1$d, saat redaktoru ilə açmaq üçün seçin"</string>
 </resources>

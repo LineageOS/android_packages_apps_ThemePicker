@@ -52,10 +52,11 @@ import com.android.wallpaper.picker.customization.ui.viewmodel.CustomizationOpti
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.sample
 import kotlinx.coroutines.launch
 
 @Singleton
@@ -209,7 +210,7 @@ constructor(
                                             // slider updates
                                             viewModel.colorPickerViewModel2
                                                 .tempOverridingColorOption
-                                                .debounce(200),
+                                                .sample(250.milliseconds),
                                             viewModel.colorPickerViewModel2.overridingStyle,
                                             viewModel.darkModeViewModel.overridingIsDarkMode,
                                             ::Quadruple,
@@ -233,10 +234,9 @@ constructor(
                                                         if (baseFlags.isThemeServiceEnabled()) {
                                                             val style =
                                                                 overridingStyle ?: colorOption.style
-                                                            // TODO (b/488057749): enable multi-seed
                                                             putIntArray(
                                                                 KEY_SEED_COLOR_LIST,
-                                                                intArrayOf(colorOption.seedColor),
+                                                                colorOption.seedColors.toIntArray(),
                                                             )
                                                             putInt(KEY_THEME_STYLE, style)
                                                         } else {
@@ -244,7 +244,10 @@ constructor(
                                                                 overridingStyle ?: colorOption.style
                                                             val (ids, colors) =
                                                                 materialColorsGenerator.generate(
-                                                                    colorOption.seedColor,
+                                                                    // Multi-seed preview is not
+                                                                    // enabled outside of theme
+                                                                    // service
+                                                                    colorOption.seedColors[0],
                                                                     style,
                                                                     overridingDarkMode,
                                                                 )
@@ -279,10 +282,9 @@ constructor(
                                                 Bundle().apply {
                                                     if (colorOption != null) {
                                                         if (baseFlags.isThemeServiceEnabled()) {
-                                                            // TODO (b/488057749): enable multi-seed
                                                             putIntArray(
                                                                 KEY_SEED_COLOR_LIST,
-                                                                intArrayOf(colorOption.seedColor),
+                                                                colorOption.seedColors.toIntArray(),
                                                             )
                                                             putInt(
                                                                 KEY_THEME_STYLE,
@@ -291,7 +293,10 @@ constructor(
                                                         } else {
                                                             val (ids, colors) =
                                                                 materialColorsGenerator.generate(
-                                                                    colorOption.seedColor,
+                                                                    // Multi-seed preview is not
+                                                                    // enabled outside of theme
+                                                                    // service
+                                                                    colorOption.seedColors[0],
                                                                     colorOption.style,
                                                                     darkMode,
                                                                 )
@@ -313,31 +318,18 @@ constructor(
                                 }
                             }
 
-                            if (BaseFlags.get(context).isExtendibleThemeManager()) {
-                                launch {
-                                    viewModel.appIconPickerViewModel.previewingIconStyle.collect {
-                                        safeSendMessage(
-                                            workspaceCallback,
-                                            MESSAGE_ID_UPDATE_ICON_THEMED,
-                                            Bundle().apply {
-                                                putBoolean(
-                                                    KEY_BOOLEAN_VALUE,
-                                                    it == ThemePickerIconStyle.MONOCHROME,
-                                                )
-                                            },
-                                        )
-                                    }
-                                }
-                            } else {
-                                launch {
-                                    viewModel.appIconPickerViewModel.previewingIsThemeIconEnabled
-                                        .collect {
-                                            safeSendMessage(
-                                                workspaceCallback,
-                                                MESSAGE_ID_UPDATE_ICON_THEMED,
-                                                Bundle().apply { putBoolean(KEY_BOOLEAN_VALUE, it) },
+                            launch {
+                                viewModel.appIconPickerViewModel.previewingIconStyle.collect {
+                                    safeSendMessage(
+                                        workspaceCallback,
+                                        MESSAGE_ID_UPDATE_ICON_THEMED,
+                                        Bundle().apply {
+                                            putBoolean(
+                                                KEY_BOOLEAN_VALUE,
+                                                it == ThemePickerIconStyle.MONOCHROME,
                                             )
-                                        }
+                                        },
+                                    )
                                 }
                             }
 

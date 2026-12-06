@@ -34,6 +34,8 @@ import kotlinx.coroutines.flow.asStateFlow
 @Singleton
 class FakeColorPickerRepository @Inject constructor(private val baseFlags: BaseFlags) :
     ColorPickerRepository {
+    override val isUsingThemeService =
+        baseFlags.isColorPickerUpdateEnabled() && baseFlags.isThemeServiceEnabled()
 
     private val _selectedColorOption = MutableStateFlow<ColorOption?>(null)
     override val selectedColorOption = _selectedColorOption.asStateFlow()
@@ -46,6 +48,8 @@ class FakeColorPickerRepository @Inject constructor(private val baseFlags: BaseF
 
     private val _freeformColorHue = MutableStateFlow<Float?>(null)
     override val freeformColorHue = _freeformColorHue.asStateFlow()
+
+    var savedFreeformColorHue: Float? = null
 
     private val _colorOptions =
         MutableStateFlow(
@@ -171,7 +175,7 @@ class FakeColorPickerRepository @Inject constructor(private val baseFlags: BaseF
         builder.source = ColorProviderUtil.COLOR_SOURCE_PRESET
         builder.style = style
         builder.title = "Preset"
-        builder.seedColor = seedColor
+        builder.seedColors = listOf(seedColor)
         builder
             .addOverlayPackage("TEST_PACKAGE_TYPE", "preset_color")
             .addOverlayPackage(
@@ -211,7 +215,7 @@ class FakeColorPickerRepository @Inject constructor(private val baseFlags: BaseF
         builder.source = source
         builder.style = style
         builder.title = "Dynamic"
-        builder.seedColor = seedColor
+        builder.seedColors = listOf(seedColor)
         builder
             .addOverlayPackage("TEST_PACKAGE_TYPE", "wallpaper_color")
             .addOverlayPackage(
@@ -238,7 +242,15 @@ class FakeColorPickerRepository @Inject constructor(private val baseFlags: BaseF
         return applySuccess
     }
 
-    override fun saveFreeformColor(hue: Float) {
+    override fun updateFreeformColor(hue: Float) {
         _freeformColorHue.value = hue
+    }
+
+    override fun resetFreeformColor() {
+        _freeformColorHue.value = savedFreeformColorHue
+    }
+
+    override fun saveFreeformColor(hue: Float) {
+        savedFreeformColorHue = hue
     }
 }

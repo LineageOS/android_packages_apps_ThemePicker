@@ -56,6 +56,12 @@ constructor(
             .map { selections -> selections.map { selection -> selection.toModel() } }
             .shareIn(mainScope, replay = 1, started = SharingStarted.Lazily)
 
+    /**
+     * Flow of whether there are any staged app launch shortcut changes. When user selects or
+     * changes an app shortcut but has not applied the changes, this will return true.
+     */
+    val hasStagedAppLaunchShortcutChanges: Flow<Boolean> = client.observeHasStagedShortcutChanges()
+
     // Required to reflect locale changes when picker is already open
     fun refreshAffordancesDueToLocaleChange() {
         client.refreshAffordances()
@@ -70,11 +76,17 @@ constructor(
             id = id,
             name = name,
             iconResourceId = iconResourceId,
+            iconPackageName = iconPackageName,
             isEnabled = isEnabled,
+            enablementTitle = enablementTitle,
             enablementExplanation = enablementExplanation ?: "",
             enablementActionText = enablementActionText,
             enablementActionIntent = enablementActionIntent,
+            enablementCancelIntent = enablementCancelIntent,
             configureIntent = configureIntent,
+            deleteTitle = deleteTitle,
+            deleteDescription = deleteDescription,
+            deleteConfirmationActionIntent = deleteConfirmationActionIntent,
         )
     }
 

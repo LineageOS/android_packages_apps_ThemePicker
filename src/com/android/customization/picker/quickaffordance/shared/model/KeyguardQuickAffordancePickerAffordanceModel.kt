@@ -17,6 +17,7 @@
 
 package com.android.customization.picker.quickaffordance.shared.model
 
+import android.app.PendingIntent
 import android.content.Intent
 import androidx.annotation.DrawableRes
 
@@ -29,8 +30,17 @@ data class KeyguardQuickAffordancePickerAffordanceModel(
      * should be queries from that package.
      */
     @DrawableRes val iconResourceId: Int,
+
+    /** Optional package name where the icon resource is hosted. */
+    val iconPackageName: String? = null,
+
     /** Whether this quick affordance is enabled. */
     val isEnabled: Boolean,
+    /**
+     * If not enabled, an optional title for a dialog that can be shown to the user when they click
+     * on the disabled affordance.
+     */
+    val enablementTitle: String?,
     /** If not enabled, the user-visible message explaining why. */
     val enablementExplanation: String,
     /**
@@ -43,6 +53,17 @@ data class KeyguardQuickAffordancePickerAffordanceModel(
      * they can re-enable it.
      */
     val enablementActionIntent: Intent?,
-    /** Optional [Intent] to use to start an activity to configure this affordance. */
+    /** Optional [Intent] to use to start an activity when the enablement dialog is canceled. */
+    val enablementCancelIntent: Intent?,
+    /**
+     * If not enabled, an optional [Intent] to use to start an activity to configure this
+     * affordance.
+     */
     val configureIntent: Intent?,
+    /** Optional title for deletion confirmation dialog. */
+    val deleteTitle: String? = null,
+    /** Optional description for deletion confirmation dialog. */
+    val deleteDescription: String? = null,
+    /** Optional [PendingIntent] to execute when deletion is confirmed. */
+    val deleteConfirmationActionIntent: PendingIntent? = null,
 )

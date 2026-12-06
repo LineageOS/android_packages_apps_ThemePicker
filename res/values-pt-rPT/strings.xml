@@ -20,6 +20,8 @@
     <string name="app_name" msgid="1647136562008520313">"Estilo e fundo de ecrã"</string>
     <string name="theme_title" msgid="2144932106319405101">"Estilo"</string>
     <string name="clock_title" msgid="2126046720254613991">"Relógio"</string>
+    <string name="customization_feature_new_label" msgid="6877387451947645716">"NOVO"</string>
+    <string name="classic_clock_title" msgid="8269505353897926791">"Relógio clássico"</string>
     <string name="clock_description" msgid="3563839327378948">"Escolha rel. pers."</string>
     <string name="clock_picker_entry_content_description" msgid="8377139273468595734">"Altere um relógio personalizado"</string>
     <string name="select_clock_action_description" msgid="5025888763471843648">"Opção de mostrador <xliff:g id="ID_1">%1$s</xliff:g>"</string>
@@ -54,6 +56,7 @@
     <string name="clock_style_update_toast" msgid="6933583129162805444">"Estilo alterado para <xliff:g id="ID_1">%1$s</xliff:g>. Toque novamente para anular."</string>
     <string name="clock_style_round" msgid="261319982647730366">"arredondado"</string>
     <string name="clock_style_sharp" msgid="453991773733285628">"retilíneo"</string>
+    <string name="custom_clocks_title" msgid="7059132790140697075">"Relógios personalizados"</string>
     <string name="grid_title" msgid="1688173478777254123">"Grelha de apps"</string>
     <string name="shape_and_grid_title" msgid="9092477491363761054">"Esquema/forma das apps"</string>
     <string name="grid_layout" msgid="370175667652663686">"Esquema"</string>
@@ -68,6 +71,7 @@
     <string name="app_names" msgid="708691253698583169">"Nomes"</string>
     <string name="show_app_names" msgid="522703901790555973">"Mostrar nomes das apps"</string>
     <string name="app_icons_style" msgid="993356162262531521">"Estilo"</string>
+    <string name="custom_icons_title" msgid="4854015211478536196">"Ícones personalizados"</string>
     <string name="apply_theme_btn" msgid="6293081192321303991">"Aplicar"</string>
     <string name="edit_custom_theme_lbl" msgid="5211377705710775224">"Toque para editar"</string>
     <string name="keep_my_wallpaper" msgid="8012385376769568517">"Manter a imagem de fundo atual"</string>
@@ -141,14 +145,51 @@
     <string name="wallpaper_color_title" msgid="5687965239180986458">"Cor da imagem de fundo"</string>
     <string name="preset_color_tab" msgid="3133391839341329314">"Cores básicas"</string>
     <string name="preset_color_tab_2" msgid="1444107326712562538">"Outras cores"</string>
+    <string name="preset_color_tab_2_desktop" msgid="7154525120740454700">"Outro"</string>
     <string name="preset_color_subheader" msgid="8230588536141279371">"Escolha uma cor para os ícones, o relógio e muito mais"</string>
     <string name="color_changed" msgid="7029571720331641235">"Cor alterada"</string>
     <string name="adaptive_color_title" msgid="1336508599235896205">"Dinâmico"</string>
     <string name="freeform_color_title" msgid="7237399756373189892">"As suas cores"</string>
-    <string name="wallpaper_color_title_2" msgid="5292059876778066808">"Cores imag. de fundo"</string>
+    <string name="freeform_color_title_desktop" msgid="7024330018915389359">"Personalizado"</string>
+    <string name="wallpaper_color_title_2" msgid="5292059876778066808">"Cores da imagem de fundo"</string>
+    <string name="wallpaper_color_title_2_desktop" msgid="6943827919181495825">"Imagem de fundo"</string>
     <string name="cmf_color_title" msgid="3224736567184119951">"Cores do hardware"</string>
+    <string name="cmf_color_title_desktop" msgid="1089687868478363300">"Hardware"</string>
     <string name="color_picker_title" msgid="6666830057938082864">"Cores do sistema"</string>
+    <string name="selected_state_description" msgid="3217357686885201307">"Selecionada"</string>
+    <string name="freeform_color_picker_button" msgid="6106162554762380742">"Aceder ao seletor de cores de formato livre"</string>
+    <string name="variant_color_picker_button" msgid="8072431429770422477">"Aceder ao seletor de variantes"</string>
+    <string name="freeform_color_picker_hue_slider" msgid="1139420265446030583">"Tonalidade: <xliff:g id="ID_1">%1$s</xliff:g>, <xliff:g id="ID_2">%2$s</xliff:g>"</string>
+  <string-array name="freeform_color_picker_hue_names">
+    <item msgid="5835042871503147497">"Rosa"</item>
+    <item msgid="6895631739042914334">"Vermelho"</item>
+    <item msgid="8585651661434923173">"Laranja"</item>
+    <item msgid="7291781570752099630">"Amarelo"</item>
+    <item msgid="4269877837617490524">"Verde-limão"</item>
+    <item msgid="4054762235264405649">"Verde"</item>
+    <item msgid="5132930899182447486">"Verde-azulado"</item>
+    <item msgid="645249800469006777">"Ciano"</item>
+    <item msgid="4194126576052273514">"Azul"</item>
+    <item msgid="8563395695179781885">"Índigo"</item>
+    <item msgid="2686907042943006210">"Roxo"</item>
+    <item msgid="3570101987158965327">"Rosa"</item>
+  </string-array>
+    <string name="anim_playing" msgid="6661969309306613212">"em reprodução"</string>
+    <string name="anim_paused" msgid="487123960668916332">"em pausa"</string>
+    <string name="play_preview_anim" msgid="6743277541547799195">"reproduzir pré-visualização"</string>
+    <string name="pause_preview_anim" msgid="1344832462059850579">"pausar pré-visualização"</string>
+    <string name="color_picker_preview_anim_toast" msgid="1738298801721258322">"A pré-visualização está <xliff:g id="ID_1">%1$s</xliff:g>. Toque novamente para ativar/desativar."</string>
     <string name="system_colors_title" msgid="8011422955674152731">"Cores"</string>
+    <string name="color_picker_skeleton_shade_home" msgid="3531901939391891480">"HomeStudio"</string>
+    <string name="color_picker_skeleton_shade_wifi" msgid="2182223597985863402">"Wi-Fi"</string>
+    <string name="color_picker_skeleton_shade_notification" msgid="2075486426589419770">"Terminar apresentação"</string>
+    <string name="skeleton_widget_picker_title" msgid="5013511124876366417">"Widgets"</string>
+    <string name="skeleton_widget_picker_featured_title" msgid="1664931780631777047">"Em destaque"</string>
+    <string name="skeleton_widget_picker_featured_subtitle" msgid="7012273906348224625">"4 widgets"</string>
+    <string name="skeleton_widget_picker_contacts" msgid="1780582269645729016">"Contactos"</string>
+    <string name="skeleton_widget_picker_calendar" msgid="8710041420207821715">"Calendário"</string>
+    <string name="skeleton_widget_picker_calendar_title" msgid="6297352857318942091">"Janeiro"</string>
+    <string name="skeleton_widget_picker_drive" msgid="722962931985040416">"Drive"</string>
     <string name="screen_saver_title" msgid="4178511806237734356">"Proteção de ecrã"</string>
     <string name="keyguard_slot_name_bottom_start" msgid="8747677880200629719">"Atalho esquerdo"</string>
     <string name="keyguard_slot_name_bottom_end" msgid="2525487375680217083">"Atalho direito"</string>
@@ -165,20 +206,27 @@
     <string name="color_contrast_high_title" msgid="5554685752479470200">"Alto"</string>
     <string name="keyguard_quick_affordance_two_selected_template" msgid="1757099194522296363">"<xliff:g id="FIRST">%1$s</xliff:g>, <xliff:g id="SECOND">%2$s</xliff:g>"</string>
     <string name="keyguard_quick_affordance_none_selected" msgid="8494127020144112003">"Nenhum"</string>
+    <string name="keyguard_quick_affordance_delete_dialog_confirm_button" msgid="1134693818850874838">"Eliminar"</string>
+    <string name="content_description_quick_affordance_delete_confirm_button" msgid="247672700437729529">"Eliminar"</string>
     <string name="show_notifications_on_lock_screen" msgid="4157744243084646720">"Mostrar as notificações no ecrã de bloqueio"</string>
     <string name="lock_screen_notifications_section_title" msgid="906673283764252102">"Notificações no ecrã de bloqueio"</string>
     <string name="lock_screen_notifications_section_description" msgid="3321937285144466046">"Faça a gestão do conteúdo e da apresentação das notificações"</string>
     <string name="more_settings_section_title" msgid="6854797937797818510">"Mais definições do ecrã de bloqueio"</string>
-    <string name="more_settings_section_description" msgid="1860115709122398325">"Privacidade, A reproduzir e muito mais"</string>
+    <string name="more_settings_section_description" msgid="1860115709122398325">"Privacidade, A tocar e muito mais"</string>
     <string name="more_colors" msgid="3191071655353004591">"Mais cores"</string>
     <string name="content_description_dynamic_color_option" msgid="2191721655642529886">"Tema dinâmico principal"</string>
     <string name="content_description_neutral_color_option" msgid="3385443834001275301">"Tema neutro principal"</string>
     <string name="content_description_vibrant_color_option" msgid="2230249305878632821">"Tema vibrante principal"</string>
     <string name="content_description_expressive_color_option" msgid="6081295313456341282">"Tema expressivo principal"</string>
+    <string name="content_description_freeform_color_option" msgid="4093271514429738511">"A sua cor personalizada"</string>
+    <string name="content_description_primary_wallpaper_color" msgid="6846679699315876872">"Cor principal da imagem de fundo"</string>
+    <string name="content_description_secondary_wallpaper_color" msgid="4781112721064652911">"Cor da imagem de fundo secundária"</string>
+    <string name="content_description_tertiary_wallpaper_color" msgid="1101154354164415633">"Cor da imagem de fundo terciária"</string>
+    <string name="content_description_quaternary_wallpaper_color" msgid="3249706478251182296">"Cor da imagem de fundo quaternária"</string>
     <string name="color_variant_option_label_neutral" msgid="4412085293640372330">"Neutro"</string>
     <string name="color_variant_option_label_soft" msgid="5073290767548293847">"Suave"</string>
     <string name="color_variant_option_label_bright" msgid="3764688816491282376">"Claro"</string>
-    <string name="color_variant_option_label_bold" msgid="7239402636388565778">"Negrito"</string>
+    <string name="color_variant_option_label_bold" msgid="7239402636388565778">"Vibrante"</string>
     <string name="color_variant_editor_apply" msgid="6735218825751029812">"Aplicar alteração de estilo do tema"</string>
     <string name="color_variant_editor_revert" msgid="1786509144393262567">"Anular alteração de estilo do tema"</string>
     <string name="color_freeform_editor_description" msgid="1019960558215074662">"Selecione uma cor"</string>
@@ -187,7 +235,9 @@
     <string name="scroll_forward_and_select" msgid="6156132388656395769">"Deslizar rapidamente para a esquerda para escolher um mostrador diferente"</string>
     <string name="scroll_backward_and_select" msgid="5472202348434803757">"Deslizar rapidamente para a direita para escolher um mostrador diferente"</string>
     <string name="custom_clocks_label" msgid="8168419717593569347">"Relógios personalizados"</string>
+    <string name="custom_clocks_new_badge" msgid="348511244904094222">"NOVIDADE"</string>
     <string name="clock_face_width" msgid="5818129719338363570">"Largura do mostrador"</string>
     <string name="enabled_slider_state_description_template" msgid="110185389957126478">"%1$d, intervalo de %2$d a %3$d"</string>
     <string name="disabled_slider_state_description_template" msgid="660230299054431711">"desativado, %1$d, intervalo de %2$d a %3$d"</string>
+    <string name="preset_clock_selection_template" msgid="3291201448248534856">"relógio pré-configurado %1$d, selecione para abrir com o editor de relógios"</string>
 </resources>

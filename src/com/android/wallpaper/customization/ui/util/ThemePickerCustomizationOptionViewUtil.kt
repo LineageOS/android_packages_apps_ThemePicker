@@ -22,9 +22,12 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewStub
+import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.FrameLayout
 import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.compose.ui.platform.ComposeView
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import com.android.customization.picker.mode.shared.util.DarkModeLifecycleUtil
 import com.android.themepicker.R
 import com.android.wallpaper.config.BaseFlags
@@ -68,6 +71,16 @@ constructor(
         layoutInflater: LayoutInflater,
     ): List<Pair<CustomizationOptionUtil.CustomizationOption, View>> {
         customizationOptionsData as ThemePickerCustomizationOptionsData
+        val buttonAccessibilityDelegate =
+            object : View.AccessibilityDelegate() {
+                override fun onInitializeAccessibilityNodeInfo(
+                    host: View,
+                    info: AccessibilityNodeInfo,
+                ) {
+                    super.onInitializeAccessibilityNodeInfo(host, info)
+                    AccessibilityNodeInfoCompat.wrap(info).setRoleDescription("button")
+                }
+            }
         val isKeyguardQuickAffordanceEnabled =
             BaseFlags.get(context).isKeyguardQuickAffordanceEnabled(optionContainer.context)
         val showPackEntry =
@@ -99,37 +112,62 @@ constructor(
                     }
                     add(
                         CLOCK to
-                            layoutInflater.inflate(
-                                R.layout.customization_option_entry_clock,
-                                optionContainer,
-                                false,
-                            )
+                            layoutInflater
+                                .inflate(
+                                    R.layout.customization_option_entry_clock,
+                                    optionContainer,
+                                    false,
+                                )
+                                .apply {
+                                    accessibilityDelegate = buttonAccessibilityDelegate
+                                    contentDescription =
+                                        findViewById<TextView>(R.id.option_entry_title)?.text
+                                }
                     )
                     if (isKeyguardQuickAffordanceEnabled) {
                         add(
                             SHORTCUTS to
-                                layoutInflater.inflate(
-                                    R.layout.customization_option_entry_keyguard_quick_affordance,
-                                    optionContainer,
-                                    false,
-                                )
+                                layoutInflater
+                                    .inflate(
+                                        R.layout
+                                            .customization_option_entry_keyguard_quick_affordance,
+                                        optionContainer,
+                                        false,
+                                    )
+                                    .apply {
+                                        accessibilityDelegate = buttonAccessibilityDelegate
+                                        contentDescription =
+                                            findViewById<TextView>(R.id.option_entry_title)?.text
+                                    }
                         )
                     }
                     add(
                         LOCK_SCREEN_NOTIFICATIONS to
-                            layoutInflater.inflate(
-                                R.layout.customization_option_entry_lock_screen_notifications,
-                                optionContainer,
-                                false,
-                            )
+                            layoutInflater
+                                .inflate(
+                                    R.layout.customization_option_entry_lock_screen_notifications,
+                                    optionContainer,
+                                    false,
+                                )
+                                .apply {
+                                    accessibilityDelegate = buttonAccessibilityDelegate
+                                    contentDescription =
+                                        findViewById<TextView>(R.id.option_entry_title)?.text
+                                }
                     )
                     add(
                         MORE_LOCK_SCREEN_SETTINGS to
-                            layoutInflater.inflate(
-                                R.layout.customization_option_entry_more_lock_settings,
-                                optionContainer,
-                                false,
-                            )
+                            layoutInflater
+                                .inflate(
+                                    R.layout.customization_option_entry_more_lock_settings,
+                                    optionContainer,
+                                    false,
+                                )
+                                .apply {
+                                    accessibilityDelegate = buttonAccessibilityDelegate
+                                    contentDescription =
+                                        findViewById<TextView>(R.id.option_entry_title)?.text
+                                }
                     )
                 }
             HOME_SCREEN ->
@@ -138,11 +176,17 @@ constructor(
                     if (BaseFlags.get(context).shouldShowDesktopUi(optionContainer.context)) {
                         add(
                             SCREEN_SAVER to
-                                layoutInflater.inflate(
-                                    R.layout.customization_option_entry_screen_saver,
-                                    optionContainer,
-                                    false,
-                                )
+                                layoutInflater
+                                    .inflate(
+                                        R.layout.customization_option_entry_screen_saver,
+                                        optionContainer,
+                                        false,
+                                    )
+                                    .apply {
+                                        accessibilityDelegate = buttonAccessibilityDelegate
+                                        contentDescription =
+                                            findViewById<TextView>(R.id.option_entry_title)?.text
+                                    }
                         )
                     }
                     if (BaseFlags.get(context).isPackThemeEnabled() && showPackEntry) {
@@ -158,20 +202,32 @@ constructor(
                     if (customizationOptionsData.isColorCustomizationAvailable) {
                         add(
                             COLORS to
-                                layoutInflater.inflate(
-                                    R.layout.customization_option_entry_colors,
-                                    optionContainer,
-                                    false,
-                                )
+                                layoutInflater
+                                    .inflate(
+                                        R.layout.customization_option_entry_colors,
+                                        optionContainer,
+                                        false,
+                                    )
+                                    .apply {
+                                        accessibilityDelegate = buttonAccessibilityDelegate
+                                        contentDescription =
+                                            findViewById<TextView>(R.id.option_entry_title)?.text
+                                    }
                         )
                     }
                     add(
                         COLOR_CONTRAST to
-                            layoutInflater.inflate(
-                                R.layout.customization_option_entry_color_contrast,
-                                optionContainer,
-                                false,
-                            )
+                            layoutInflater
+                                .inflate(
+                                    R.layout.customization_option_entry_color_contrast,
+                                    optionContainer,
+                                    false,
+                                )
+                                .apply {
+                                    accessibilityDelegate = buttonAccessibilityDelegate
+                                    contentDescription =
+                                        findViewById<TextView>(R.id.option_entry_title)?.text
+                                }
                     )
                     if (
                         customizationOptionsData.isIconStyleAvailable ||
@@ -179,11 +235,17 @@ constructor(
                     )
                         add(
                             APP_ICONS to
-                                layoutInflater.inflate(
-                                    R.layout.customization_option_entry_app_icons,
-                                    optionContainer,
-                                    false,
-                                )
+                                layoutInflater
+                                    .inflate(
+                                        R.layout.customization_option_entry_app_icons,
+                                        optionContainer,
+                                        false,
+                                    )
+                                    .apply {
+                                        accessibilityDelegate = buttonAccessibilityDelegate
+                                        contentDescription =
+                                            findViewById<TextView>(R.id.option_entry_title)?.text
+                                    }
                         )
                     if (customizationOptionsData.isGridCustomizationAvailable) {
                         add(

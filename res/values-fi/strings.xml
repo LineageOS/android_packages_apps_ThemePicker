@@ -20,6 +20,8 @@
     <string name="app_name" msgid="1647136562008520313">"Taustakuva ja tyyli"</string>
     <string name="theme_title" msgid="2144932106319405101">"Tyyli"</string>
     <string name="clock_title" msgid="2126046720254613991">"Kello"</string>
+    <string name="customization_feature_new_label" msgid="6877387451947645716">"UUSI"</string>
+    <string name="classic_clock_title" msgid="8269505353897926791">"Klassinen kello"</string>
     <string name="clock_description" msgid="3563839327378948">"Valitse kello"</string>
     <string name="clock_picker_entry_content_description" msgid="8377139273468595734">"Muuta omaa kelloa"</string>
     <string name="select_clock_action_description" msgid="5025888763471843648">"Kellotauluvaihtoehto <xliff:g id="ID_1">%1$s</xliff:g>"</string>
@@ -54,6 +56,7 @@
     <string name="clock_style_update_toast" msgid="6933583129162805444">"Tyyliksi muutettu: <xliff:g id="ID_1">%1$s</xliff:g>. Kumoa napauttamalla uudelleen."</string>
     <string name="clock_style_round" msgid="261319982647730366">"pyöreä"</string>
     <string name="clock_style_sharp" msgid="453991773733285628">"terävä"</string>
+    <string name="custom_clocks_title" msgid="7059132790140697075">"Omat kellot"</string>
     <string name="grid_title" msgid="1688173478777254123">"Ruudukko"</string>
     <string name="shape_and_grid_title" msgid="9092477491363761054">"Muoto ja asettelu"</string>
     <string name="grid_layout" msgid="370175667652663686">"Asettelu"</string>
@@ -68,6 +71,7 @@
     <string name="app_names" msgid="708691253698583169">"Nimet"</string>
     <string name="show_app_names" msgid="522703901790555973">"Näytä sovellusten nimet"</string>
     <string name="app_icons_style" msgid="993356162262531521">"Tyyli"</string>
+    <string name="custom_icons_title" msgid="4854015211478536196">"Omat kuvakkeet"</string>
     <string name="apply_theme_btn" msgid="6293081192321303991">"Käytä"</string>
     <string name="edit_custom_theme_lbl" msgid="5211377705710775224">"Muokkaa napauttamalla"</string>
     <string name="keep_my_wallpaper" msgid="8012385376769568517">"Säilytä nykyinen taustakuva"</string>
@@ -141,14 +145,51 @@
     <string name="wallpaper_color_title" msgid="5687965239180986458">"Taustakuvan väri"</string>
     <string name="preset_color_tab" msgid="3133391839341329314">"Perusvärit"</string>
     <string name="preset_color_tab_2" msgid="1444107326712562538">"Muut värit"</string>
+    <string name="preset_color_tab_2_desktop" msgid="7154525120740454700">"Muu"</string>
     <string name="preset_color_subheader" msgid="8230588536141279371">"Valitse väri kuvakkeille, kellolle jne."</string>
     <string name="color_changed" msgid="7029571720331641235">"Väri vaihdettu"</string>
     <string name="adaptive_color_title" msgid="1336508599235896205">"Dynaaminen"</string>
     <string name="freeform_color_title" msgid="7237399756373189892">"Omat värit"</string>
+    <string name="freeform_color_title_desktop" msgid="7024330018915389359">"Oma"</string>
     <string name="wallpaper_color_title_2" msgid="5292059876778066808">"Taustakuvan värit"</string>
+    <string name="wallpaper_color_title_2_desktop" msgid="6943827919181495825">"Taustakuva"</string>
     <string name="cmf_color_title" msgid="3224736567184119951">"Laitteiston värit"</string>
+    <string name="cmf_color_title_desktop" msgid="1089687868478363300">"Laitteisto"</string>
     <string name="color_picker_title" msgid="6666830057938082864">"Järjestelmän värit"</string>
+    <string name="selected_state_description" msgid="3217357686885201307">"Valittu"</string>
+    <string name="freeform_color_picker_button" msgid="6106162554762380742">"Siirry vapaamuotoiseen värivalitsimeen"</string>
+    <string name="variant_color_picker_button" msgid="8072431429770422477">"Siirry version valitsimeen"</string>
+    <string name="freeform_color_picker_hue_slider" msgid="1139420265446030583">"Sävy: <xliff:g id="ID_1">%1$s</xliff:g>, <xliff:g id="ID_2">%2$s</xliff:g>"</string>
+  <string-array name="freeform_color_picker_hue_names">
+    <item msgid="5835042871503147497">"Ruusu"</item>
+    <item msgid="6895631739042914334">"Punainen"</item>
+    <item msgid="8585651661434923173">"Oranssi"</item>
+    <item msgid="7291781570752099630">"Keltainen"</item>
+    <item msgid="4269877837617490524">"Keltavihreä"</item>
+    <item msgid="4054762235264405649">"Vihreä"</item>
+    <item msgid="5132930899182447486">"Turkoosi"</item>
+    <item msgid="645249800469006777">"Syaani"</item>
+    <item msgid="4194126576052273514">"Sininen"</item>
+    <item msgid="8563395695179781885">"Indigo"</item>
+    <item msgid="2686907042943006210">"Violetti"</item>
+    <item msgid="3570101987158965327">"Vaaleanpunainen"</item>
+  </string-array>
+    <string name="anim_playing" msgid="6661969309306613212">"käynnissä"</string>
+    <string name="anim_paused" msgid="487123960668916332">"keskeytetty"</string>
+    <string name="play_preview_anim" msgid="6743277541547799195">"toista esikatselu"</string>
+    <string name="pause_preview_anim" msgid="1344832462059850579">"keskeytä esikatselu"</string>
+    <string name="color_picker_preview_anim_toast" msgid="1738298801721258322">"Esikatselu on <xliff:g id="ID_1">%1$s</xliff:g>. Vaihda napauttamalla uudelleen."</string>
     <string name="system_colors_title" msgid="8011422955674152731">"Värit"</string>
+    <string name="color_picker_skeleton_shade_home" msgid="3531901939391891480">"HomeStudio"</string>
+    <string name="color_picker_skeleton_shade_wifi" msgid="2182223597985863402">"Wi-Fi"</string>
+    <string name="color_picker_skeleton_shade_notification" msgid="2075486426589419770">"Viimeistele esitys"</string>
+    <string name="skeleton_widget_picker_title" msgid="5013511124876366417">"Widgetit"</string>
+    <string name="skeleton_widget_picker_featured_title" msgid="1664931780631777047">"Suositukset"</string>
+    <string name="skeleton_widget_picker_featured_subtitle" msgid="7012273906348224625">"4 widgetiä"</string>
+    <string name="skeleton_widget_picker_contacts" msgid="1780582269645729016">"Yhteystiedot"</string>
+    <string name="skeleton_widget_picker_calendar" msgid="8710041420207821715">"Kalenteri"</string>
+    <string name="skeleton_widget_picker_calendar_title" msgid="6297352857318942091">"Tammikuu"</string>
+    <string name="skeleton_widget_picker_drive" msgid="722962931985040416">"Drive"</string>
     <string name="screen_saver_title" msgid="4178511806237734356">"Näytönsäästäjä"</string>
     <string name="keyguard_slot_name_bottom_start" msgid="8747677880200629719">"Vasen pikakuvake"</string>
     <string name="keyguard_slot_name_bottom_end" msgid="2525487375680217083">"Oikea pikakuvake"</string>
@@ -165,6 +206,8 @@
     <string name="color_contrast_high_title" msgid="5554685752479470200">"Korkea"</string>
     <string name="keyguard_quick_affordance_two_selected_template" msgid="1757099194522296363">"<xliff:g id="FIRST">%1$s</xliff:g>, <xliff:g id="SECOND">%2$s</xliff:g>"</string>
     <string name="keyguard_quick_affordance_none_selected" msgid="8494127020144112003">"–"</string>
+    <string name="keyguard_quick_affordance_delete_dialog_confirm_button" msgid="1134693818850874838">"Poista"</string>
+    <string name="content_description_quick_affordance_delete_confirm_button" msgid="247672700437729529">"Poista"</string>
     <string name="show_notifications_on_lock_screen" msgid="4157744243084646720">"Näytä ilmoitukset lukitusnäytöllä"</string>
     <string name="lock_screen_notifications_section_title" msgid="906673283764252102">"Ilmoitukset lukitusnäytöllä"</string>
     <string name="lock_screen_notifications_section_description" msgid="3321937285144466046">"Valitse, miten ilmoitukset näkyvät ja mitä näytetään"</string>
@@ -175,10 +218,15 @@
     <string name="content_description_neutral_color_option" msgid="3385443834001275301">"Ensisijainen neutraali teema"</string>
     <string name="content_description_vibrant_color_option" msgid="2230249305878632821">"Ensisijainen voimakas teema"</string>
     <string name="content_description_expressive_color_option" msgid="6081295313456341282">"Ensisijainen ekspressiivinen teema"</string>
+    <string name="content_description_freeform_color_option" msgid="4093271514429738511">"Oma väri"</string>
+    <string name="content_description_primary_wallpaper_color" msgid="6846679699315876872">"Ensisijainen taustakuvan väri"</string>
+    <string name="content_description_secondary_wallpaper_color" msgid="4781112721064652911">"Toissijainen taustakuvan väri"</string>
+    <string name="content_description_tertiary_wallpaper_color" msgid="1101154354164415633">"Kolmas taustakuvan väri"</string>
+    <string name="content_description_quaternary_wallpaper_color" msgid="3249706478251182296">"Kvartäärinen taustakuvan väri"</string>
     <string name="color_variant_option_label_neutral" msgid="4412085293640372330">"Neutraali"</string>
     <string name="color_variant_option_label_soft" msgid="5073290767548293847">"Pehmeä"</string>
     <string name="color_variant_option_label_bright" msgid="3764688816491282376">"Kirkas"</string>
-    <string name="color_variant_option_label_bold" msgid="7239402636388565778">"Lihavointi"</string>
+    <string name="color_variant_option_label_bold" msgid="7239402636388565778">"Voimakas"</string>
     <string name="color_variant_editor_apply" msgid="6735218825751029812">"Ota teeman tyylin muutos käyttöön"</string>
     <string name="color_variant_editor_revert" msgid="1786509144393262567">"Kumoa teeman tyylin muutos"</string>
     <string name="color_freeform_editor_description" msgid="1019960558215074662">"Valitse väri"</string>
@@ -187,7 +235,9 @@
     <string name="scroll_forward_and_select" msgid="6156132388656395769">"Valitse toinen kellotaulu pyyhkäisemällä vasemmalle"</string>
     <string name="scroll_backward_and_select" msgid="5472202348434803757">"Valitse toinen kellotaulu pyyhkäisemällä oikealle"</string>
     <string name="custom_clocks_label" msgid="8168419717593569347">"Omat kellot"</string>
+    <string name="custom_clocks_new_badge" msgid="348511244904094222">"UUSI"</string>
     <string name="clock_face_width" msgid="5818129719338363570">"Kellotaulun leveys"</string>
     <string name="enabled_slider_state_description_template" msgid="110185389957126478">"%1$d, välillä %2$d–%3$d"</string>
     <string name="disabled_slider_state_description_template" msgid="660230299054431711">"ei käytössä, %1$d, välillä %2$d–%3$d"</string>
+    <string name="preset_clock_selection_template" msgid="3291201448248534856">"esimääritetty kello %1$d, valitse avataksesi kellon muokkaustyökalussa"</string>
 </resources>

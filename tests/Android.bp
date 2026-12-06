@@ -42,7 +42,6 @@ android_test {
         ":ThemePickerTests_srcs",
         ":WallpaperPicker2Tests_srcs",
     ],
-    exclude_srcs: [":ThemePicker_src_prod"],
     static_libs: [
         "WallpaperPicker2TestLib",
         "WallpaperPicker2TestRunner",
@@ -58,6 +57,7 @@ android_test {
         "hamcrest",
         "hilt_android",
         "hilt_android_testing",
+        "mockito-kotlin2",
         "mockito-target-minus-junit4",
         "junit",
         "kotlinx_coroutines_test",
